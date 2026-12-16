@@ -27,6 +27,10 @@ describe('newestFirst', () => {
     const result = newestFirst([post('old', '2026-01-01'), post('new', '2026-12-01'), post('mid', '2026-06-01')]);
     expect(result.map((p) => p.data.title)).toEqual(['new', 'mid', 'old']);
   });
+  it('puts the later of two posts on the same day first when they carry times', () => {
+    const result = newestFirst([post('alpha', '2026-12-16T00:00:00Z'), post('zulu', '2026-12-16T12:00:00Z')]);
+    expect(result.map((p) => p.data.title)).toEqual(['zulu', 'alpha']);
+  });
   it('breaks date ties by title', () => {
     const result = newestFirst([post('beta', '2026-12-01'), post('alpha', '2026-12-01')]);
     expect(result.map((p) => p.data.title)).toEqual(['alpha', 'beta']);

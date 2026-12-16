@@ -19,3 +19,8 @@ test('a future-dated post has no page', async ({ request }) => {
   const response = await request.get('/writing/fixture-future/');
   expect(response.status()).toBe(404);
 });
+
+test('a future-dated post has no link-preview image', async ({ request }) => {
+  const response = await request.get('/og/fixture-future.png');
+  expect(response.status()).toBe(404);
+});

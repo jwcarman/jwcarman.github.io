@@ -25,11 +25,28 @@ const { title, subtitle, description, date, updated, canonical, image, projects 
 const { Content } = await render(post);
 const aboutProjects = await getEntries(projects);
 const minutes = readingMinutes(post.body ?? '');
-const ogImage = image ? new URL(image.src, Astro.site).toString() : undefined;
+// A post's own image is its link-preview image; otherwise the build draws a card with its title (src/pages/og).
+const ogImage = new URL(image ? image.src : `/og/${post.id}.png`, Astro.site).toString();
+const ogImageAlt = image ? title : `${title}, by James Carman`;
+const ogImageWidth = image ? image.width : 1200;
+const ogImageHeight = image ? image.height : 630;
+const ogImageType = image ? `image/${image.format === 'jpg' ? 'jpeg' : image.format}` : 'image/png';
 const isoDay = (value: Date) => value.toISOString().slice(0, 10);
 ---
 
-<Base title={`${title} | James Carman`} description={description} type="article" image={ogImage} imageAlt={title} canonical={canonical}>
+<Base
+  title={`${title} | James Carman`}
+  description={description}
+  type="article"
+  image={ogImage}
+  imageAlt={ogImageAlt}
+  imageWidth={ogImageWidth}
+  imageHeight={ogImageHeight}
+  imageType={ogImageType}
+  publishedTime={date}
+  modifiedTime={updated}
+  canonical={canonical}
+>
   <main class="page">
     <article class="post">
       <header class="post-header">

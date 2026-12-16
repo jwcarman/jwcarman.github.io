@@ -46,7 +46,7 @@ Posts live in `src/content/writing/<slug>/index.md`; the folder name is the URL
 |-------|----------|---------|
 | `title` | yes | Post title. |
 | `description` | yes | One or two sentences for lists, the feed and link previews. |
-| `date` | yes | Publish date (`2026-12-16`). A date in the future keeps the post off the site until that day. |
+| `date` | yes | Publish date (`2026-12-16`), optionally with a UTC time (`2026-12-16T14:40:00Z`). The time orders posts published on the same day. A date in the future keeps the post off the site until the first rebuild after it. |
 | `subtitle` | no | A line under the title on the post page. |
 | `updated` | no | Date of a meaningful revision, shown on the post. |
 | `kind` | no | `article` (default) or `note`, for shorter pieces; notes get a "Note" badge. |
@@ -56,6 +56,10 @@ Posts live in `src/content/writing/<slug>/index.md`; the folder name is the URL
 
 Articles from the private writing workshop arrive as pull requests here: merging one is the
 approval to publish. Short notes can be written straight in this repo.
+
+**Link previews.** Each post gets a 1200 by 630 card with its title, drawn at build time and served at
+`/og/<slug>.png` (`src/lib/og-image.ts`). A post with an `image` uses that image instead. Other pages use
+`public/og.png`.
 
 **Scheduled posts.** The deploy workflow rebuilds every day at 11:17 UTC, so a post with a future
 `date` appears on that day. GitHub pauses scheduled workflows in a repository with no activity for

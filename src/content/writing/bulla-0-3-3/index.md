@@ -1,7 +1,7 @@
 ---
 title: "bulla 0.3.3: sweep again before you drop an old key"
 description: A fix for the Hibernate refresh sweep, which could skip rows while other rows were being deleted. If you swept with 0.3.0 or 0.3.2, sweep again before you drop an old key.
-date: 2026-12-16
+date: 2026-12-16T14:18:00Z
 kind: note
 projects: [bulla]
 ---

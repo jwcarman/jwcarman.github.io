@@ -2,7 +2,7 @@
 title: Fixture wide content
 subtitle: Long code lines and wide tables must not break the page
 description: A fixture post with wide content, about who.
-date: 2026-11-20
+date: 2026-11-20T12:00:00Z
 projects: [who]
 ---
 

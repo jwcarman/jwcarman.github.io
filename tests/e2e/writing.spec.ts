@@ -48,6 +48,33 @@ test.describe('post page', () => {
     await expect(page).toHaveTitle('Fixture wide content | James Carman');
   });
 
+  test('has a link-preview card of its own', async ({ page }) => {
+    await page.goto('/writing/fixture-note/');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://jwcarman.org/og/fixture-note.png');
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', 'https://jwcarman.org/og/fixture-note.png');
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', 'Fixture note, by James Carman');
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'James Carman');
+    await expect(page.locator('meta[property="article:published_time"]')).toHaveAttribute('content', '2026-11-25T00:00:00.000Z');
+  });
+
+  test('serves its link-preview image as a 1200 by 630 PNG', async ({ request }) => {
+    const response = await request.get('/og/fixture-note.png');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('image/png');
+    const png = await response.body();
+    expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
+    expect(png.readUInt32BE(16)).toBe(1200);
+    expect(png.readUInt32BE(20)).toBe(630);
+  });
+
+  test('keeps the time of a post dated with one', async ({ page }) => {
+    await page.goto('/writing/fixture-wide/');
+    await expect(page.locator('meta[property="article:published_time"]')).toHaveAttribute('content', '2026-11-20T12:00:00.000Z');
+    await expect(page.locator('.byline')).toContainText('November 20, 2026');
+  });
+
   test('shows the updated date when set', async ({ page }) => {
     await page.goto('/writing/fixture-old/');
     await expect(page.locator('.byline')).toContainText('Updated November 1, 2026');

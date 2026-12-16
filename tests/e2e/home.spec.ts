@@ -47,6 +47,11 @@ test('has link-preview and canonical meta', async ({ page }) => {
     'content',
     'James Carman: writing and open source',
   );
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+  await expect(page.locator('meta[property="og:image:type"]')).toHaveAttribute('content', 'image/png');
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'James Carman');
+  await expect(page.locator('meta[property="article:published_time"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://jwcarman.org/');
 });
 

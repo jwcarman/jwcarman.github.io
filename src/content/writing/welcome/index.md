@@ -1,7 +1,7 @@
 ---
 title: Welcome to my world
 description: Why my writing and my open-source work now live in one place, and what you'll find here.
-date: 2026-12-16
+date: 2026-12-16T13:22:00Z
 kind: note
 projects: []
 ---

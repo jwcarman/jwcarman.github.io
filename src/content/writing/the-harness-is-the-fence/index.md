@@ -2,7 +2,7 @@
 title: "The Harness Is the Fence"
 subtitle: "The industry is calling the agent harness a moat. It's also the enclosure, and when the prompts stop, the same number on your dashboard means either that the boundary got stronger or that the check got skipped."
 description: "A drop in agent permission prompts means either a stronger boundary or a skipped check. The standard harness metrics can't tell you which one you bought."
-date: 2026-12-16
+date: 2026-12-16T14:40:00Z
 kind: article
 projects: []
 ---
