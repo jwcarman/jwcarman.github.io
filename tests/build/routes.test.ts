@@ -20,7 +20,7 @@ beforeAll(() => {
     encoding: 'utf8',
     // Vitest sets NODE_ENV, MODE, DEV, PROD, SSR and BASE_URL for its own runs, and Astro would
     // read them as a dev build; build the way the deploy does.
-    env: productionEnv(),
+    env: { ...productionEnv(), MAVEN_CENTRAL_URL: 'off' },
   });
   expect(build.status, build.stdout + build.stderr).toBe(0);
   topLevel = readdirSync(outDir);

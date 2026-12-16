@@ -6,5 +6,5 @@ language: Java
 links:
   github: https://github.com/jwcarman/accent
   docs: https://jwcarman.org/accent/
-  maven: https://central.sonatype.com/namespace/org.jwcarman.accent
+  maven: org.jwcarman.accent:accent
 ---

@@ -5,5 +5,5 @@ category: spring-boot
 language: Java
 links:
   github: https://github.com/jwcarman/bolt-spring-boot
-  maven: https://central.sonatype.com/namespace/org.jwcarman.slack
+  maven: org.jwcarman.slack:bolt-spring-boot-starter
 ---

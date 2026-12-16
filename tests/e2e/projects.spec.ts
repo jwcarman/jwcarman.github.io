@@ -61,3 +61,25 @@ test('applies a dark background in dark mode', async ({ page }) => {
   expect(light).toBe('rgb(247, 246, 255)');
   expect(dark).toBe('rgb(13, 10, 28)');
 });
+
+test.describe('Maven Central version', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/projects/');
+  });
+
+  test('shows the version Maven Central lists, linking its artifact page', async ({ page }) => {
+    const central = page.locator('#who').getByRole('link', { name: 'who on Maven Central, version 9.9.9' });
+    await expect(central).toHaveAttribute('href', 'https://central.sonatype.com/artifact/org.jwcarman.who/who-spring-boot-starter');
+    await expect(central).toHaveText(/Maven Central\s*9\.9\.9/);
+  });
+
+  test('still links Maven Central when it lists no version', async ({ page }) => {
+    const central = page.locator('#bulla').getByRole('link', { name: 'bulla on Maven Central' });
+    await expect(central).toHaveAttribute('href', 'https://central.sonatype.com/artifact/org.jwcarman.bulla/bulla-spring-boot-starter');
+    await expect(central).toHaveText('Maven Central');
+  });
+
+  test('is left off a project that is not on Maven Central', async ({ page }) => {
+    await expect(page.locator('#roux').getByRole('link', { name: /Maven Central/ })).toHaveCount(0);
+  });
+});

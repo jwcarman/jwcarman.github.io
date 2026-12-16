@@ -5,5 +5,5 @@ category: java
 language: Java
 links:
   github: https://github.com/jwcarman/jpa-utils
-  maven: https://central.sonatype.com/namespace/org.jwcarman.jpa
+  maven: org.jwcarman.jpa:jpa-utils
 ---

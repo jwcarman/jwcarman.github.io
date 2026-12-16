@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { artifactPage, centralVersion, parseCoordinate } from '../lib/maven';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -11,9 +12,10 @@ const { name, pitch, language, links, featured } = project.data;
 const linkList = [
   { label: 'Docs', href: links.docs },
   { label: 'GitHub', href: links.github },
-  { label: 'Maven', href: links.maven },
   { label: 'npm', href: links.npm },
 ].filter((link): link is { label: string; href: string } => link.href !== undefined);
+const coordinate = links.maven === undefined ? undefined : parseCoordinate(links.maven);
+const version = coordinate === undefined ? undefined : await centralVersion(coordinate);
 ---
 
 <article class:list={['card', 'project', { featured }]} id={project.id}>
@@ -35,6 +37,19 @@ const linkList = [
   }
   <p class="meta">
     <span class="language">{language}</span>
+    {
+      coordinate && (
+        <a
+          class="central"
+          href={artifactPage(coordinate)}
+          rel="noopener"
+          aria-label={version ? `${name} on Maven Central, version ${version}` : `${name} on Maven Central`}
+        >
+          <span class="central-name">Maven Central</span>
+          {version && <span class="central-version">{version}</span>}
+        </a>
+      )
+    }
     {
       linkList.map((link) => (
         <a href={link.href} rel="noopener" aria-label={`${name} ${link.label}`}>
@@ -107,5 +122,31 @@ const linkList = [
     background: color-mix(in srgb, var(--glow-1) 16%, transparent);
     color: var(--ink);
     font-size: 0.8rem;
+  }
+
+  .central {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--glow-2) 45%, transparent);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+
+  .central-name {
+    padding: 0.1rem 0.55rem;
+  }
+
+  .central-version {
+    padding: 0.1rem 0.55rem;
+    background: linear-gradient(135deg, var(--glow-1), var(--glow-3));
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .central:hover,
+  .central:focus-visible {
+    border-color: var(--glow-2);
   }
 </style>

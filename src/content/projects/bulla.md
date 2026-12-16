@@ -5,5 +5,5 @@ category: java
 language: Java
 links:
   github: https://github.com/jwcarman/bulla
-  maven: https://central.sonatype.com/namespace/org.jwcarman.bulla
+  maven: org.jwcarman.bulla:bulla-spring-boot-starter
 ---

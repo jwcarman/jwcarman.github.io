@@ -6,5 +6,5 @@ language: Java
 links:
   github: https://github.com/jwcarman/continuum
   docs: https://jwcarman.org/continuum/
-  maven: https://central.sonatype.com/namespace/org.jwcarman.continuum
+  maven: org.jwcarman.continuum:continuum-spring-boot-starter
 ---

@@ -5,5 +5,5 @@ category: java
 language: Java
 links:
   github: https://github.com/jwcarman/methodical
-  maven: https://central.sonatype.com/namespace/org.jwcarman.methodical
+  maven: org.jwcarman.methodical:methodical-spring-boot-starter
 ---

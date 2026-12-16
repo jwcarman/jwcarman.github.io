@@ -7,7 +7,7 @@ links:
   github: https://github.com/jwcarman/nessy
   docs: https://jwcarman.org/nessy/
   llms: https://jwcarman.org/nessy/llms.txt
-  maven: https://central.sonatype.com/namespace/org.jwcarman.nessy
+  maven: org.jwcarman.nessy:nessy-spring-boot-starter
 featured: true
 sort: 1
 ---

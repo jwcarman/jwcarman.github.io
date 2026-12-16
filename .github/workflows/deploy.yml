@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # A library's release workflow sends this so the Maven Central version on its card updates at once.
+  repository_dispatch:
+    types: [release-published]
   # Daily rebuild so posts dated in the future go live on their date.
   schedule:
     - cron: '17 11 * * *'

@@ -7,5 +7,5 @@ links:
   github: https://github.com/jwcarman/occlude
   docs: https://jwcarman.org/occlude/
   llms: https://jwcarman.org/occlude/llms.txt
-  maven: https://central.sonatype.com/namespace/org.jwcarman.occlude
+  maven: org.jwcarman.occlude:occlude-spring-boot-starter
 ---

@@ -5,5 +5,5 @@ category: spring-boot
 language: Java
 links:
   github: https://github.com/jwcarman/odyssey
-  maven: https://central.sonatype.com/namespace/org.jwcarman.odyssey
+  maven: org.jwcarman.odyssey:odyssey
 ---

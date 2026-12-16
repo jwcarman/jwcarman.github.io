@@ -7,7 +7,7 @@ links:
   github: https://github.com/jwcarman/who
   docs: https://jwcarman.org/who/
   llms: https://jwcarman.org/who/llms.txt
-  maven: https://central.sonatype.com/namespace/org.jwcarman.who
+  maven: org.jwcarman.who:who-spring-boot-starter
 featured: true
 sort: 1
 ---

@@ -14,7 +14,8 @@ const projects = defineCollection({
     links: z.strictObject({
       github: z.url(),
       docs: z.url().optional(),
-      maven: z.url().optional(),
+      // The artifact the card shows the Maven Central version of, as group:artifact.
+      maven: z.string().regex(/^[\w.-]+:[\w.-]+$/, 'Write the Maven artifact as group:artifact').optional(),
       npm: z.url().optional(),
       llms: z.url().optional(),
     }),

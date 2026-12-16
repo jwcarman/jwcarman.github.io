@@ -17,7 +17,7 @@ language: Java
 links:
   github: https://github.com/jwcarman/who
   docs: https://jwcarman.github.io/who/
-  maven: https://central.sonatype.com/namespace/org.jwcarman.who
+  maven: org.jwcarman.who:who-spring-boot-starter
 featured: true
 sort: 1
 ---
@@ -30,7 +30,8 @@ sort: 1
 | `category` | yes | One of `spring-boot`, `java`, `agents`, `app-foundations`. |
 | `language` | yes | Shown as a tag. |
 | `links.github` | yes | |
-| `links.docs`, `links.maven`, `links.npm` | no | A link is only shown when present. |
+| `links.docs`, `links.npm` | no | A link is only shown when present. |
+| `links.maven` | no | The artifact as `group:artifact`. The card shows a Maven Central pill with its latest release, looked up when the site builds. |
 | `featured` | no | Featured projects come first in their category and get an accent border. |
 | `sort` | no | Lower numbers come first; projects without one sort by name after those with one. |
 
@@ -60,6 +61,12 @@ approval to publish. Short notes can be written straight in this repo.
 **Link previews.** Each post gets a 1200 by 630 card with its title, drawn at build time and served at
 `/og/<slug>.png` (`src/lib/og-image.ts`). A post with an `image` uses that image instead. Other pages use
 `public/og.png`.
+
+**Maven Central versions.** Each build reads the latest release of every card's `links.maven`
+artifact from Maven Central's `maven-metadata.xml`. If Maven Central can't be reached, the build
+still succeeds: the pill shows without a version and the build log warns. Set
+`MAVEN_CENTRAL_URL=off` to skip the lookups. The site rebuilds on every push and daily, and a
+release can rebuild it at once with a `repository_dispatch` event of type `release-published`.
 
 **Crawlers and agents.** `robots.txt` lets every crawler in, AI crawlers included, and points to the
 sitemap. `llms.txt` (https://llmstxt.org) is built from the content on every deploy: the tagline
