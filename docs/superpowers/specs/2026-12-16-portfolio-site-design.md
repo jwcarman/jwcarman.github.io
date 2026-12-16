@@ -5,8 +5,8 @@ Date: 2026-12-16 · Status: approved
 ## Intent
 
 One home on jwcarman.org for James Carman's open-source projects, replacing the
-GoDaddy Website Builder placeholder that serves the domain today. Visitors are
-assumed to be mostly developers deciding whether a library is worth adopting,
+GoDaddy Website Builder placeholder that serves the domain today. The main
+visitor is developers (confirmed by James) deciding whether a library is worth adopting,
 so the page leads with the project catalog; the personal intro stays short.
 
 ## Goals
