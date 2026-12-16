@@ -1,0 +1,101 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/writing';
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+  lead?: boolean;
+  heading?: 'h2' | 'h3';
+}
+
+const { post, lead = false, heading = 'h3' } = Astro.props;
+const { title, description, date, kind } = post.data;
+const Heading = heading;
+---
+
+<article class:list={['card', 'post-card', { lead }]}>
+  <p class="meta">
+    <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+    {kind === 'note' && <span class="badge">Note</span>}
+  </p>
+  <Heading class="title"><a href={`/writing/${post.id}/`}>{title}</a></Heading>
+  <p class="description">{description}</p>
+</article>
+
+<style>
+  .post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .post-card.lead {
+    grid-row: span 2;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--glow-1) 20%, var(--surface)), var(--surface));
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .badge {
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--glow-2) 22%, transparent);
+    color: var(--ink);
+    font-size: 0.78rem;
+  }
+
+  .title {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .lead .title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* The whole card is the link target. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .post-card:has(.title a:focus-visible) {
+    outline: 2px solid var(--glow-1);
+    outline-offset: 3px;
+  }
+
+  .post-card:hover {
+    border-color: color-mix(in srgb, var(--glow-1) 45%, var(--rule));
+  }
+
+  .description {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+</style>

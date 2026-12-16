@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isVisible, newestFirst, postsAbout, readingMinutes, type PostLike } from '../../src/lib/writing';
+import { formatDate, isVisible, newestFirst, postsAbout, readingMinutes, type PostLike } from '../../src/lib/writing';
 
 function post(title: string, date: string, projects: string[] = []): PostLike {
   return { id: title, data: { title, date: new Date(date), projects: projects.map((id) => ({ id })) } };
@@ -58,5 +58,11 @@ describe('readingMinutes', () => {
   it('ignores fenced code blocks', () => {
     const code = ['```java', Array(1000).fill('token').join(' '), '```'].join('\n');
     expect(readingMinutes(`word\n\n${code}`)).toBe(1);
+  });
+});
+
+describe('formatDate', () => {
+  it('formats a front-matter date as the same calendar day in any time zone', () => {
+    expect(formatDate(new Date('2026-11-20'))).toBe('November 20, 2026');
   });
 });

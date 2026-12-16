@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntries, render, type CollectionEntry } from 'astro:content';
+import avatar from '../../assets/avatar.png';
+import Base from '../../layouts/Base.astro';
+import { formatDate, readingMinutes, visiblePosts } from '../../lib/writing';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const posts = visiblePosts(await getCollection('writing'));
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+  newer?: CollectionEntry<'writing'>;
+  older?: CollectionEntry<'writing'>;
+}
+
+const { post, newer, older } = Astro.props;
+const { title, subtitle, description, date, updated, canonical, image, projects } = post.data;
+const { Content } = await render(post);
+const aboutProjects = await getEntries(projects);
+const minutes = readingMinutes(post.body ?? '');
+const ogImage = image ? new URL(image.src, Astro.site).toString() : undefined;
+const isoDay = (value: Date) => value.toISOString().slice(0, 10);
+---
+
+<Base title={`${title} | James Carman`} description={description} type="article" image={ogImage} imageAlt={title} canonical={canonical}>
+  <main class="page">
+    <article class="post">
+      <header class="post-header">
+        <h1>{title}</h1>
+        {subtitle && <p class="subtitle">{subtitle}</p>}
+        <div class="byline">
+          <Image src={avatar} alt="James Carman" width={44} height={44} />
+          <p>
+            <span class="author">James Carman</span>
+            <span class="when">
+              <time datetime={isoDay(date)}>{formatDate(date)}</time>
+              {updated && <span> · Updated <time datetime={isoDay(updated)}>{formatDate(updated)}</time></span>}
+              <span> · {minutes} min read</span>
+            </span>
+          </p>
+        </div>
+        {
+          aboutProjects.length > 0 && (
+            <p class="about">
+              About:{' '}
+              {aboutProjects.map((project, index) => (
+                <>
+                  {index > 0 && ', '}
+                  <a href={`/projects/#${project.id}`}>{project.data.name}</a>
+                </>
+              ))}
+            </p>
+          )
+        }
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    <nav class="post-nav" aria-label="More writing">
+      {
+        newer && (
+          <a class="newer" href={`/writing/${newer.id}/`}>
+            <span>Newer</span> {newer.data.title}
+          </a>
+        )
+      }
+      {
+        older && (
+          <a class="older" href={`/writing/${older.id}/`}>
+            <span>Older</span> {older.data.title}
+          </a>
+        )
+      }
+    </nav>
+  </main>
+</Base>
+
+<style>
+  .post {
+    max-width: 44rem;
+    margin: 3.5rem auto 0;
+  }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2rem, 5.5vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .subtitle {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .byline img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .byline p {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .author {
+    font-weight: 700;
+  }
+
+  .when {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .about {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .post-header {
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    max-width: 44rem;
+    margin: 4rem auto 0;
+  }
+
+  .post-nav a {
+    display: block;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .post-nav span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .post-nav .older {
+    text-align: right;
+  }
+</style>

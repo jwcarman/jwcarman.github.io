@@ -33,3 +33,9 @@ export function readingMinutes(markdown: string): number {
   const words = markdown.replace(FENCED_CODE, ' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }
+
+const DATE_FORMAT = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
+export function formatDate(date: Date): string {
+  return DATE_FORMAT.format(date);
+}

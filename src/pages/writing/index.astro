@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../../components/PostCard.astro';
+import Base from '../../layouts/Base.astro';
+import { visiblePosts } from '../../lib/writing';
+
+const posts = visiblePosts(await getCollection('writing'));
+---
+
+<Base title="Writing | James Carman" description="Articles and notes by James Carman on software, agents and the judgement around them.">
+  <main class="page">
+    <h1 class="page-title">Writing</h1>
+    <p class="page-lede">Articles and shorter notes on software, agents and the judgement around them.</p>
+    <div class="post-list">
+      {posts.map((post) => <PostCard post={post} heading="h2" />)}
+    </div>
+  </main>
+</Base>
+
+<style>
+  .post-list {
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+  }
+</style>

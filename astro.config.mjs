@@ -6,4 +6,9 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://jwcarman.org',
   integrations: [react()],
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+    },
+  },
 });

@@ -1,0 +1,80 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('writing index', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/writing/');
+  });
+
+  test('lists posts newest first, including future posts in this build', async ({ page }) => {
+    await expect(page.locator('h1')).toHaveText('Writing');
+    const titles = await page.locator('main article h2, main article h3').allTextContents();
+    expect(titles.slice(0, 4)).toEqual([
+      'Fixture from the future',
+      'Fixture note',
+      'Fixture wide content',
+      'Fixture older article',
+    ]);
+  });
+
+  test('marks notes with a badge', async ({ page }) => {
+    const note = page.locator('article', { hasText: 'Fixture note' });
+    await expect(note.locator('.badge')).toHaveText('Note');
+    const article = page.locator('article', { hasText: 'Fixture older article' });
+    await expect(article.locator('.badge')).toHaveCount(0);
+  });
+
+  test('is marked current in the nav and ships no scripts', async ({ page }) => {
+    await expect(page.locator('nav a[aria-current="page"]')).toHaveText('Writing');
+    await expect(page.locator('script')).toHaveCount(0);
+  });
+});
+
+test.describe('post page', () => {
+  test('shows title, subtitle, byline, reading time and project link', async ({ page }) => {
+    await page.goto('/writing/fixture-wide/');
+    await expect(page.locator('h1')).toHaveText('Fixture wide content');
+    await expect(page.locator('.subtitle')).toHaveText('Long code lines and wide tables must not break the page');
+    await expect(page.locator('.byline img[alt="James Carman"]')).toBeVisible();
+    await expect(page.locator('.byline')).toContainText('November 20, 2026');
+    await expect(page.locator('.byline')).toContainText('1 min read');
+    await expect(page.getByRole('link', { name: 'who', exact: true })).toHaveAttribute('href', '/projects/#who');
+    await expect(page.locator('script')).toHaveCount(0);
+  });
+
+  test('uses its own canonical URL and article metadata', async ({ page }) => {
+    await page.goto('/writing/fixture-wide/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://jwcarman.org/writing/fixture-wide/');
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
+    await expect(page).toHaveTitle('Fixture wide content | James Carman');
+  });
+
+  test('shows the updated date when set', async ({ page }) => {
+    await page.goto('/writing/fixture-old/');
+    await expect(page.locator('.byline')).toContainText('Updated November 1, 2026');
+  });
+
+  test('links to the newer and older posts', async ({ page }) => {
+    await page.goto('/writing/fixture-wide/');
+    await expect(page.getByRole('link', { name: /Newer.*Fixture note/ })).toHaveAttribute('href', '/writing/fixture-note/');
+    await expect(page.getByRole('link', { name: /Older.*Fixture older article/ })).toHaveAttribute(
+      'href',
+      '/writing/fixture-old/',
+    );
+  });
+
+  test('scrolls wide code inside its block, not the page, at 375px', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/writing/fixture-wide/');
+    const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(pageWidth).toBeLessThanOrEqual(375);
+    const codeOverflows = await page.locator('.prose pre').evaluate((pre) => pre.scrollWidth > pre.clientWidth);
+    expect(codeOverflows).toBe(true);
+  });
+});
+
+test('project cards list writing about them', async ({ page }) => {
+  await page.goto('/projects/');
+  const who = page.locator('#who');
+  await expect(who.getByRole('link', { name: 'Fixture wide content' })).toHaveAttribute('href', '/writing/fixture-wide/');
+  await expect(page.locator('#codec .about')).toHaveCount(0);
+});
