@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
-    "test:e2e": "playwright test --trace off"
+    "test:e2e": "playwright test --trace off",
+    "deploy": "cf deploy dist"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -26,6 +27,7 @@
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
+    "cf": "^1.1.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"

@@ -28,3 +28,5 @@ pnpm-debug.log*
 # test output
 test-results/
 playwright-report/
+# Cloudflare CLI build output
+.cloudflare/

@@ -1,43 +1,66 @@
-# Astro Starter Kit: Minimal
+# jwcarman.org
 
-```sh
-npm create astro@latest -- --template minimal
+The portfolio of James Carman's open-source projects, served at <https://jwcarman.org>.
+It is a single static page built with [Astro](https://astro.build) and hosted on Cloudflare.
+
+## Adding or changing a project
+
+Each project is one Markdown file in `src/content/projects/`. Copy an existing one and edit it:
+
+```markdown
+---
+name: who
+pitch: "One sentence on what it does."
+category: spring-boot
+language: Java
+links:
+  github: https://github.com/jwcarman/who
+  docs: https://jwcarman.github.io/who/
+  maven: https://central.sonatype.com/namespace/org.jwcarman.who
+featured: true
+sort: 1
+---
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Field | Required | Notes |
+|-------|----------|-------|
+| `name` | yes | Shown as the card title. |
+| `pitch` | yes | One line; quote it if it contains a colon. |
+| `category` | yes | One of `spring-boot`, `java`, `agents`, `app-foundations`. |
+| `language` | yes | Shown as a tag. |
+| `links.github` | yes | |
+| `links.docs`, `links.maven`, `links.npm` | no | A link is only shown when present. |
+| `featured` | no | Featured projects come first in their category and get an accent border. |
+| `sort` | no | Lower numbers come first; projects without one sort by name after those with one. |
 
-## 🚀 Project Structure
+A typo in a field name or category fails the build, so a bad entry never reaches the site.
+Categories and their headings live in `src/lib/categories.ts`.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Commands
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Local dev server at http://localhost:4321 |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm test` | Unit tests and content-validation tests (Vitest) |
+| `npm run test:e2e` | Builds the site and checks the page in Chromium (Playwright) |
+| `npm run deploy` | Deploys `dist/` to Cloudflare from your machine (needs `npx cf login`) |
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Hosting on Cloudflare
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+The site is an assets-only Cloudflare Worker named `jwcarman-org` (see `cloudflare.config.ts`); there is
+no server code.
 
-Any static assets, like images, can be placed in the `public/` directory.
+One-time setup in the Cloudflare dashboard:
 
-## 🧞 Commands
+1. **Workers & Pages → Create application → Import a repository**, and pick `jwcarman/jwcarman.org`.
+2. Production branch: `main`.
+   Build command: `npm run build`.
+   Deploy command: `npx cf deploy dist`.
+3. Save and deploy, then open the `workers.dev` preview URL and check the page.
+4. **Settings → Domains & Routes → Add → Custom domain**: add `jwcarman.org` and `www.jwcarman.org`.
+   Remove the old DNS records that point the domain at the GoDaddy Website Builder when Cloudflare asks.
+5. Redirect `www` to the apex with a **Rules → Redirect Rules** rule
+   (`www.jwcarman.org/*` → `https://jwcarman.org/${1}`, 301).
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+After that, every push to `main` deploys, and other branches get preview URLs.
