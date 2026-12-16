@@ -78,3 +78,27 @@ test('project cards list writing about them', async ({ page }) => {
   await expect(who.getByRole('link', { name: 'Fixture wide content' })).toHaveAttribute('href', '/writing/fixture-wide/');
   await expect(page.locator('#codec .about')).toHaveCount(0);
 });
+
+test('publishes an RSS feed with full content, newest first', async ({ request }) => {
+  const response = await request.get('/writing/rss.xml');
+  expect(response.ok()).toBe(true);
+  const feed = await response.text();
+  expect(feed).toContain('<title>James Carman: writing</title>');
+  const links = [...feed.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)].map((match) => match[1]);
+  expect(links.slice(0, 2)).toEqual([
+    'https://jwcarman.org/writing/fixture-future/',
+    'https://jwcarman.org/writing/fixture-note/',
+  ]);
+  expect(feed).toContain('<content:encoded>');
+  expect(feed).toContain('A short note used only in tests.');
+});
+
+test('publishes a sitemap listing the writing and the projects', async ({ request }) => {
+  const index = await (await request.get('/sitemap-index.xml')).text();
+  const sitemapUrl = /<loc>([^<]+)<\/loc>/.exec(index)?.[1] ?? '';
+  expect(sitemapUrl).toMatch(/^https:\/\/jwcarman\.org\/sitemap-\d+\.xml$/);
+  const sitemap = await (await request.get(new URL(sitemapUrl).pathname)).text();
+  expect(sitemap).toContain('<loc>https://jwcarman.org/writing/</loc>');
+  expect(sitemap).toContain('<loc>https://jwcarman.org/projects/</loc>');
+  expect(sitemap).toContain('<loc>https://jwcarman.org/writing/fixture-wide/</loc>');
+});

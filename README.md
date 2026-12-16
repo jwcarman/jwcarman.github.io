@@ -1,7 +1,8 @@
 # jwcarman.org
 
-The portfolio of James Carman's open-source projects, served at <https://jwcarman.org>.
-It is a single static page built with [Astro](https://astro.build) and hosted on GitHub Pages.
+James Carman's site, served at <https://jwcarman.org>: his writing (`/writing/`) and his
+open-source projects (`/projects/`). It is a static site built with [Astro](https://astro.build)
+and hosted on GitHub Pages.
 
 ## Adding or changing a project
 
@@ -35,6 +36,43 @@ sort: 1
 
 A typo in a field name or category fails the build, so a bad entry never reaches the site.
 Categories and their headings live in `src/lib/categories.ts`.
+
+## Writing
+
+Posts live in `src/content/writing/<slug>/index.md`; the folder name is the URL
+(`/writing/<slug>/`). Put images for a post in the same folder and link them relatively.
+
+| Field | Required | Meaning |
+|-------|----------|---------|
+| `title` | yes | Post title. |
+| `description` | yes | One or two sentences for lists, the feed and link previews. |
+| `date` | yes | Publish date (`2026-12-16`). A date in the future keeps the post off the site until that day. |
+| `subtitle` | no | A line under the title on the post page. |
+| `updated` | no | Date of a meaningful revision, shown on the post. |
+| `kind` | no | `article` (default) or `note`, for shorter pieces; notes get a "Note" badge. |
+| `projects` | no | Project slugs the post is about, e.g. `[who]`. The post links to them and their cards link back. A slug that doesn't exist fails the build. |
+| `canonical` | no | Absolute URL if the post was first published elsewhere. |
+| `image` | no | Relative path to a link-preview image in the post folder. |
+
+Articles from the private writing workshop arrive as pull requests here: merging one is the
+approval to publish. Short notes can be written straight in this repo.
+
+**Scheduled posts.** The deploy workflow rebuilds every day at 11:17 UTC, so a post with a future
+`date` appears on that day. GitHub pauses scheduled workflows in a repository with no activity for
+60 days; re-enable it under Actions if that happens. The e2e tests build with
+`INCLUDE_FUTURE_POSTS=true` so scheduled posts can be checked before their date.
+
+**Look.** Colours, fonts and the glow live in `src/styles/global.css`; post body type in
+`src/styles/prose.css`. Fonts are self-hosted from Fontsource packages.
+
+**Routes.** Project docs sites are served from `jwcarman.org/<repo>/`, so no page here may use a
+repo name as its first path segment. `src/data/pages-repos.json` lists those repos and
+`tests/build/routes.test.ts` fails the build if a page clashes. Refresh the list when a new repo
+turns on Pages:
+
+```bash
+gh api "users/jwcarman/repos?per_page=100" --paginate -q '.[] | select(.has_pages) | .name'
+```
 
 ## Commands
 

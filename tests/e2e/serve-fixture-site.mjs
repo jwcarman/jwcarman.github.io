@@ -24,4 +24,4 @@ if (build.status !== 0) {
   process.exit(build.status ?? 1);
 }
 
-await preview({ root: dir, preview: { port: Number(port), strictPort: true }, build: { outDir: join(dir, 'dist') } });
+await preview({ root: dir, appType: 'mpa', preview: { port: Number(port), strictPort: true }, build: { outDir: join(dir, 'dist') } });

@@ -28,3 +28,4 @@ pnpm-debug.log*
 # test output
 test-results/
 playwright-report/
+dist-routes-test/
