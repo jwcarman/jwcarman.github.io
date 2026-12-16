@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F6FF;--surface:rgba(255,255,255,.72);--ink:#1A1530;--muted:#5B5675;--rule:rgba(26,21,48,.10);--a1:#7B5CFF;--a2:#00B8A9;--a3:#3D6BFF;--glow:.55}
+@media (prefers-color-scheme:dark){:root{--bg:#0D0A1C;--surface:rgba(28,23,52,.62);--ink:#EEEAFF;--muted:#A8A2C8;--rule:rgba(238,234,255,.10);--glow:.8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',sans-serif}
+.hero{position:relative;overflow:hidden;padding:2rem 0 6rem}
+.aurora{position:absolute;inset:-30% -10% 10% -10%;filter:blur(70px);opacity:var(--glow);pointer-events:none}
+.aurora i{position:absolute;border-radius:50%}
+.aurora i:nth-child(1){width:46rem;height:30rem;left:5%;top:15%;background:var(--a1)}
+.aurora i:nth-child(2){width:36rem;height:28rem;right:5%;top:5%;background:var(--a2)}
+.aurora i:nth-child(3){width:30rem;height:22rem;left:40%;top:45%;background:var(--a3);opacity:.7}
+.wrap{position:relative;max-width:68rem;margin:0 auto;padding:0 2rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1.25rem;border-radius:999px;background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--rule)}
+nav b{font-family:'Unbounded';font-weight:700;font-size:.95rem}nav span{display:flex;gap:1.5rem;color:var(--muted);font-weight:600}
+.center{text-align:center;padding-top:5rem}
+.center img{width:132px;height:132px;border-radius:50%;object-fit:cover;padding:5px;background:conic-gradient(var(--a1),var(--a2),var(--a3),var(--a1))}
+.center h1{font-family:'Unbounded';font-weight:700;font-size:clamp(2.8rem,7vw,5.25rem);letter-spacing:-.03em;line-height:1;margin:1.5rem 0 1.25rem}
+.center p{font-size:1.35rem;line-height:1.5;color:var(--muted);max-width:36ch;margin:0 auto 2rem}
+.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;margin:0 .3rem;color:var(--ink);background:var(--surface);border:1px solid var(--rule)}.btn.solid{background:var(--ink);color:var(--bg)}
+section{max-width:68rem;margin:0 auto;padding:0 2rem 4rem}
+h2{font-family:'Unbounded';font-weight:500;font-size:1.35rem;margin:0 0 1.25rem}
+.grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1rem}
+.card{padding:1.5rem;border-radius:20px;background:var(--surface);border:1px solid var(--rule)}
+.card.big{grid-row:span 2;background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 22%,var(--surface)),var(--surface))}
+.card .meta{font-size:.85rem;color:var(--muted);margin-bottom:.5rem;font-weight:600}
+.card h3{font-size:1.3rem;line-height:1.25;margin:0 0 .5rem;font-weight:700}.card.big h3{font-size:2rem;font-family:'Unbounded';font-weight:500;line-height:1.15}
+.card p{margin:0;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <nav><b>jwcarman</b><span><a>Writing</a><a>Open source</a><a>RSS</a></span></nav>
+    <div class="center"><img src="avatar.png" alt=""><h1>James Carman</h1><p>I write about software, agents and the judgement around them, and I build open-source tools for Java and AI agents.</p>
+    <a class="btn solid" href="#">Read the writing</a><a class="btn" href="#">See the projects</a></div>
+  </div>
+</header>
+<section>
+  <h2>Latest writing</h2>
+  <div class="grid">
+    <article class="card big"><div class="meta">Note · Dec 16</div><h3>Welcome to my world</h3><p>My writing and my open-source work finally live in one place. Here is what you will find, and why I moved my writing home.</p></article>
+    <article class="card"><div class="meta">Dec 9</div><h3>Ambient Trust: Why MCP Needs Identity, Not Shared Keys</h3><p>A document converter became a key ring for an AWS account.</p></article>
+    <article class="card"><div class="meta">Dec 2</div><h3>Agents Should Never Become the User</h3><p>Every shortcut that lets an agent act as you erases the line.</p></article>
+    <article class="card"><div class="meta">Project</div><h3>who</h3><p>Identity, sign-in and permissions for Spring Boot.</p></article>
+    <article class="card"><div class="meta">Project</div><h3>nessy</h3><p>An AI agent harness framework for Java.</p></article>
+  </div>
+</section>
+</body></html>
