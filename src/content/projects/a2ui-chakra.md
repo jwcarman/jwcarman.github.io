@@ -5,5 +5,5 @@ category: agents
 language: TypeScript
 links:
   github: https://github.com/jwcarman/a2ui-chakra
-  docs: https://jwcarman.github.io/a2ui-chakra/
+  docs: https://jwcarman.org/a2ui-chakra/
 ---

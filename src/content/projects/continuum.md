@@ -5,6 +5,6 @@ category: java
 language: Java
 links:
   github: https://github.com/jwcarman/continuum
-  docs: https://jwcarman.github.io/continuum/
+  docs: https://jwcarman.org/continuum/
   maven: https://central.sonatype.com/namespace/org.jwcarman.continuum
 ---

@@ -3,9 +3,11 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  posts?: CollectionEntry<'writing'>[];
 }
 
-const { name, pitch, language, links, featured } = Astro.props.project.data;
+const { project, posts = [] } = Astro.props;
+const { name, pitch, language, links, featured } = project.data;
 const linkList = [
   { label: 'Docs', href: links.docs },
   { label: 'GitHub', href: links.github },
@@ -14,15 +16,96 @@ const linkList = [
 ].filter((link): link is { label: string; href: string } => link.href !== undefined);
 ---
 
-<article class:list={['card', { featured }]}>
+<article class:list={['card', 'project', { featured }]} id={project.id}>
   <h3>{name}</h3>
   <p class="pitch">{pitch}</p>
+  {
+    posts.length > 0 && (
+      <div class="about">
+        <p class="about-title">Writing about {name}</p>
+        <ul>
+          {posts.map((post) => (
+            <li>
+              <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
   <p class="meta">
     <span class="language">{language}</span>
-    {linkList.map((link) => (
-      <a href={link.href} rel="noopener" aria-label={`${name} ${link.label}`}>
-        {link.label}
-      </a>
-    ))}
+    {
+      linkList.map((link) => (
+        <a href={link.href} rel="noopener" aria-label={`${name} ${link.label}`}>
+          {link.label}
+        </a>
+      ))
+    }
   </p>
 </article>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    scroll-margin-top: 2rem;
+  }
+
+  .project.featured {
+    background: linear-gradient(160deg, color-mix(in srgb, var(--glow-1) 16%, var(--surface)), var(--surface));
+  }
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  .pitch {
+    flex: 1;
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .about {
+    margin: 0 0 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.92rem;
+  }
+
+  .about-title {
+    margin: 0 0 0.35rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .about ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .language {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--glow-1) 16%, transparent);
+    color: var(--ink);
+    font-size: 0.8rem;
+  }
+</style>

@@ -5,6 +5,6 @@ category: java
 language: Java
 links:
   github: https://github.com/jwcarman/codec
-  docs: https://jwcarman.github.io/codec/
+  docs: https://jwcarman.org/codec/
   maven: https://central.sonatype.com/namespace/org.jwcarman.codec
 ---

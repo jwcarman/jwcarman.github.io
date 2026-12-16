@@ -5,14 +5,22 @@ import ProjectCard from './ProjectCard.astro';
 
 interface Props {
   group: ProjectGroup<CollectionEntry<'projects'>>;
+  postsByProject?: ReadonlyMap<string, CollectionEntry<'writing'>[]>;
 }
 
-const { category, projects } = Astro.props.group;
+const { group, postsByProject } = Astro.props;
+const { category, projects } = group;
 ---
 
 <section class="category" aria-labelledby={`category-${category.id}`}>
-  <h2 id={`category-${category.id}`}>{category.heading}</h2>
+  <h2 class="section-title" id={`category-${category.id}`}>{category.heading}</h2>
   <div class="cards">
-    {projects.map((project) => <ProjectCard project={project} />)}
+    {projects.map((project) => <ProjectCard project={project} posts={postsByProject?.get(project.id) ?? []} />)}
   </div>
 </section>
+
+<style>
+  .category {
+    margin-bottom: 3rem;
+  }
+</style>

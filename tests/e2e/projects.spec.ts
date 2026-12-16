@@ -1,0 +1,63 @@
+import { expect, test } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/projects/');
+});
+
+function card(page: import('@playwright/test').Page, name: string) {
+  return page.locator('article', { has: page.locator('h3', { hasText: new RegExp(`^${name}$`) }) });
+}
+
+test('is titled Open source and marked current in the nav', async ({ page }) => {
+  await expect(page.locator('h1')).toHaveText('Open source');
+  await expect(page.locator('nav a[aria-current="page"]')).toHaveText('Open source');
+});
+
+test('shows categories in order', async ({ page }) => {
+  await expect(page.locator('main h2')).toHaveText(['Spring Boot', 'Java libraries', 'Agents & A2UI', 'App foundations']);
+});
+
+test('who card links to docs on jwcarman.org and to source', async ({ page }) => {
+  const who = card(page, 'who');
+  await expect(who).toHaveAttribute('id', 'who');
+  await expect(who.locator('a[href="https://jwcarman.org/who/"]')).toHaveText('Docs');
+  await expect(who.locator('a[href="https://github.com/jwcarman/who"]')).toHaveText('GitHub');
+});
+
+test('cards only show links they have, and no link is empty', async ({ page }) => {
+  const hrefs = await page.locator('a').evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href') ?? ''));
+  for (const href of hrefs) {
+    expect(href).not.toBe('');
+    expect(href).not.toBe('#');
+  }
+  const odyssey = card(page, 'odyssey');
+  await expect(odyssey.getByRole('link', { name: /Docs$/ })).toHaveCount(0);
+  await expect(odyssey.getByRole('link', { name: /GitHub$/ })).toHaveCount(1);
+});
+
+test('card links name their project for screen readers', async ({ page }) => {
+  await expect(page.getByRole('link', { name: 'who Docs', exact: true })).toHaveAttribute('href', 'https://jwcarman.org/who/');
+});
+
+test('ships no scripts', async ({ page }) => {
+  await expect(page.locator('script')).toHaveCount(0);
+});
+
+test('links the RSS feed', async ({ page }) => {
+  await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute('href', '/writing/rss.xml');
+});
+
+test('has no horizontal scroll at 375px', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(scrollWidth).toBeLessThanOrEqual(375);
+});
+
+test('applies a dark background in dark mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  const light = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  const dark = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(light).toBe('rgb(247, 246, 255)');
+  expect(dark).toBe('rgb(13, 10, 28)');
+});

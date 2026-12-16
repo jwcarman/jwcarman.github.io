@@ -5,6 +5,6 @@ category: java
 language: Java
 links:
   github: https://github.com/jwcarman/occlude
-  docs: https://jwcarman.github.io/occlude/
+  docs: https://jwcarman.org/occlude/
   maven: https://central.sonatype.com/namespace/org.jwcarman.occlude
 ---

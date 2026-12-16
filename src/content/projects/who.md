@@ -5,7 +5,7 @@ category: spring-boot
 language: Java
 links:
   github: https://github.com/jwcarman/who
-  docs: https://jwcarman.github.io/who/
+  docs: https://jwcarman.org/who/
   maven: https://central.sonatype.com/namespace/org.jwcarman.who
 featured: true
 sort: 1

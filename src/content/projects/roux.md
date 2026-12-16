@@ -5,7 +5,7 @@ category: app-foundations
 language: TypeScript
 links:
   github: https://github.com/jwcarman/roux
-  docs: https://jwcarman.github.io/roux/
+  docs: https://jwcarman.org/roux/
 featured: true
 sort: 1
 ---

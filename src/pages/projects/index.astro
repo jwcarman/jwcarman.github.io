@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import CategorySection from '../../components/CategorySection.astro';
+import Base from '../../layouts/Base.astro';
+import { groupProjects } from '../../lib/projects';
+import { postsAbout, visiblePosts } from '../../lib/writing';
+
+const projects = await getCollection('projects');
+const posts = visiblePosts(await getCollection('writing'));
+const groups = groupProjects(projects);
+const postsByProject = new Map(projects.map((project) => [project.id, postsAbout(posts, project.id)]));
+---
+
+<Base title="Open source | James Carman" description="Open-source Java, Spring Boot and agent tooling by James Carman.">
+  <main class="page">
+    <h1 class="page-title">Open source</h1>
+    <p class="page-lede">Libraries and tools I build and maintain, for Spring Boot, Java and AI agents.</p>
+    {groups.map((group) => <CategorySection group={group} postsByProject={postsByProject} />)}
+  </main>
+</Base>
