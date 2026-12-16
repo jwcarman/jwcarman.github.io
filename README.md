@@ -59,8 +59,9 @@ approval to publish. Short notes can be written straight in this repo.
 
 **Scheduled posts.** The deploy workflow rebuilds every day at 11:17 UTC, so a post with a future
 `date` appears on that day. GitHub pauses scheduled workflows in a repository with no activity for
-60 days; re-enable it under Actions if that happens. The e2e tests build with
-`INCLUDE_FUTURE_POSTS=true` so scheduled posts can be checked before their date.
+60 days; re-enable it under Actions if that happens. To preview a scheduled post before its date,
+run `npm run dev`: the dev server always shows future posts. A production build shows them only
+with `INCLUDE_FUTURE_POSTS=true`.
 
 **Look.** Colours, fonts and the glow live in `src/styles/global.css`; post body type in
 `src/styles/prose.css`. Fonts are self-hosted from Fontsource packages.

@@ -6,7 +6,11 @@ date: 2026-11-20
 projects: [who]
 ---
 
-This post exists only in tests. It has a long unbroken code line:
+This post exists only in tests and is about [who](/projects/#who). It has an image:
+
+![A small avatar](./pic.png)
+
+It also has a long unbroken code line:
 
 ```java
 public final class AVeryLongClassNameThatKeepsGoing { public static final String VALUE = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"; }

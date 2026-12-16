@@ -89,3 +89,61 @@ test('loads at most 150 KB of web fonts', async ({ browser, baseURL }) => {
   expect(fontBytes).toBeGreaterThan(0);
   expect(fontBytes).toBeLessThanOrEqual(150 * 1024);
 });
+
+// Brightest background under the hero tagline, with the text hidden, as a WCAG relative luminance.
+async function brightestUnderTagline(page: import('@playwright/test').Page): Promise<number> {
+  const box = await page.locator('.hero .tagline').boundingBox();
+  if (!box) {
+    throw new Error('tagline not visible');
+  }
+  await page.addStyleTag({ content: '.hero .tagline { color: transparent !important; }' });
+  const png = (await page.screenshot({ clip: box })).toString('base64');
+  const decoder = await page.context().newPage();
+  const luminance = await decoder.evaluate(async (data) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${data}`;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const context = canvas.getContext('2d');
+    if (!context) {
+      throw new Error('no canvas');
+    }
+    context.drawImage(img, 0, 0);
+    const pixels = context.getImageData(0, 0, img.width, img.height).data;
+    const channel = (value: number) => {
+      const c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    let max = 0;
+    for (let i = 0; i < pixels.length; i += 4) {
+      const l = 0.2126 * channel(pixels[i] ?? 0) + 0.7152 * channel(pixels[i + 1] ?? 0) + 0.0722 * channel(pixels[i + 2] ?? 0);
+      max = Math.max(max, l);
+    }
+    return max;
+  }, png);
+  await decoder.close();
+  return luminance;
+}
+
+const DARK_INK_LUMINANCE = 0.8374; // #EEEAFF
+
+for (const moment of ['start', 'end'] as const) {
+  test(`dark hero tagline meets AA on a phone at the glow's ${moment}`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    await page.locator('.glow.hero span').evaluateAll((spans, at) => {
+      for (const span of spans) {
+        const el = span as HTMLElement;
+        const duration = getComputedStyle(el).animationDuration;
+        el.style.animationPlayState = 'paused';
+        el.style.animationDelay = at === 'end' ? `-${duration}` : '0s';
+      }
+    }, moment);
+    const background = await brightestUnderTagline(page);
+    const contrast = (DARK_INK_LUMINANCE + 0.05) / (background + 0.05);
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
+  });
+}

@@ -145,6 +145,13 @@ img {
   }
 }
 
+/* On a phone the tagline sits over the brightest part of the glow; keep it AA in dark mode. */
+@media (prefers-color-scheme: dark) and (max-width: 40rem) {
+  .glow.hero span {
+    opacity: 0.45;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glow.hero span {
     animation: none;

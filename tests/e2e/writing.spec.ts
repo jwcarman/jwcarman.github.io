@@ -37,7 +37,7 @@ test.describe('post page', () => {
     await expect(page.locator('.byline img[alt="James Carman"]')).toBeVisible();
     await expect(page.locator('.byline')).toContainText('November 20, 2026');
     await expect(page.locator('.byline')).toContainText('1 min read');
-    await expect(page.getByRole('link', { name: 'who', exact: true })).toHaveAttribute('href', '/projects/#who');
+    await expect(page.locator('.about').getByRole('link', { name: 'who', exact: true })).toHaveAttribute('href', '/projects/#who');
     await expect(page.locator('script')).toHaveCount(0);
   });
 
@@ -102,4 +102,30 @@ test('publishes a sitemap listing the writing and the projects', async ({ reques
   expect(sitemap).toContain('<loc>https://jwcarman.org/writing/</loc>');
   expect(sitemap).toContain('<loc>https://jwcarman.org/projects/</loc>');
   expect(sitemap).toContain('<loc>https://jwcarman.org/writing/fixture-wide/</loc>');
+});
+
+test('feed content uses absolute links and real image sources', async ({ request }) => {
+  const xml = await (await request.get('/writing/rss.xml')).text();
+  const feed = xml.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+  expect(feed).toContain('href="https://jwcarman.org/projects/#who"');
+  expect(feed).toMatch(/<img[^>]*src="https:\/\/jwcarman\.org\/_astro\/[^"]+"/);
+  expect(feed).not.toContain('__ASTRO_IMAGE_');
+  expect(feed).not.toMatch(/(href|src)="\//);
+});
+
+test('a post page loads at most 150 KB of web fonts', async ({ browser, baseURL }) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const fontSizes: Promise<number>[] = [];
+  page.on('response', (response) => {
+    if (response.request().resourceType() === 'font' && response.status() === 200) {
+      fontSizes.push(response.body().then((body) => body.length));
+    }
+  });
+  await page.goto(`${baseURL}/writing/fixture-wide/`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  const fontBytes = (await Promise.all(fontSizes)).reduce((sum, size) => sum + size, 0);
+  await context.close();
+  expect(fontBytes).toBeGreaterThan(0);
+  expect(fontBytes).toBeLessThanOrEqual(150 * 1024);
 });

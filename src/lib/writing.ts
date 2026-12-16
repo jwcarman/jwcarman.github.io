@@ -20,8 +20,20 @@ export function newestFirst<P extends PostLike>(posts: readonly P[]): P[] {
   );
 }
 
+export interface FuturePostsEnv {
+  readonly DEV: boolean;
+  readonly INCLUDE_FUTURE_POSTS?: string | undefined;
+}
+
+export function includeFuturePosts(env: FuturePostsEnv): boolean {
+  return env.DEV || env.INCLUDE_FUTURE_POSTS === 'true';
+}
+
 export function visiblePosts<P extends PostLike>(posts: readonly P[], now: Date = new Date()): P[] {
-  const includeFuture = import.meta.env.INCLUDE_FUTURE_POSTS === 'true';
+  const includeFuture = includeFuturePosts({
+    DEV: import.meta.env.DEV,
+    INCLUDE_FUTURE_POSTS: import.meta.env.INCLUDE_FUTURE_POSTS,
+  });
   return newestFirst(posts.filter((post) => isVisible(post.data.date, now, includeFuture)));
 }
 

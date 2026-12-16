@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, isVisible, newestFirst, postsAbout, readingMinutes, type PostLike } from '../../src/lib/writing';
+import { formatDate, includeFuturePosts, isVisible, newestFirst, postsAbout, readingMinutes, type PostLike } from '../../src/lib/writing';
 
 function post(title: string, date: string, projects: string[] = []): PostLike {
   return { id: title, data: { title, date: new Date(date), projects: projects.map((id) => ({ id })) } };
@@ -64,5 +64,17 @@ describe('readingMinutes', () => {
 describe('formatDate', () => {
   it('formats a front-matter date as the same calendar day in any time zone', () => {
     expect(formatDate(new Date('2026-11-20'))).toBe('November 20, 2026');
+  });
+});
+
+describe('includeFuturePosts', () => {
+  it('includes future posts in the dev server so scheduled posts can be previewed', () => {
+    expect(includeFuturePosts({ DEV: true })).toBe(true);
+  });
+  it('includes them when INCLUDE_FUTURE_POSTS is true', () => {
+    expect(includeFuturePosts({ DEV: false, INCLUDE_FUTURE_POSTS: 'true' })).toBe(true);
+  });
+  it('leaves them out of a production build', () => {
+    expect(includeFuturePosts({ DEV: false })).toBe(false);
   });
 });
