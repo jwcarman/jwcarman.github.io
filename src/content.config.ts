@@ -16,6 +16,7 @@ const projects = defineCollection({
       docs: z.url().optional(),
       maven: z.url().optional(),
       npm: z.url().optional(),
+      llms: z.url().optional(),
     }),
     featured: z.boolean().default(false),
     sort: z.number().int().optional(),

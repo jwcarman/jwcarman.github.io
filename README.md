@@ -61,6 +61,11 @@ approval to publish. Short notes can be written straight in this repo.
 `/og/<slug>.png` (`src/lib/og-image.ts`). A post with an `image` uses that image instead. Other pages use
 `public/og.png`.
 
+**Crawlers and agents.** `robots.txt` lets every crawler in, AI crawlers included, and points to the
+sitemap. `llms.txt` (https://llmstxt.org) is built from the content on every deploy: the tagline
+(`src/data/site.ts`), every published post, and every project, linking each project's own
+`llms.txt` when its card sets `links.llms`.
+
 **Analytics.** Every page loads Cloudflare Web Analytics (cookieless, no banner needed), the
 site's only script. It is left out of `npm run dev` and of any build run with `ANALYTICS=off`, which
 the end-to-end tests use. Stats are in the Cloudflare dashboard under Web Analytics.

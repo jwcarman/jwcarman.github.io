@@ -6,6 +6,7 @@ language: TypeScript
 links:
   github: https://github.com/jwcarman/roux
   docs: https://jwcarman.org/roux/
+  llms: https://jwcarman.org/roux/llms.txt
 featured: true
 sort: 1
 ---

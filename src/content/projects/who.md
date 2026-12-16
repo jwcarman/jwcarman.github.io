@@ -6,6 +6,7 @@ language: Java
 links:
   github: https://github.com/jwcarman/who
   docs: https://jwcarman.org/who/
+  llms: https://jwcarman.org/who/llms.txt
   maven: https://central.sonatype.com/namespace/org.jwcarman.who
 featured: true
 sort: 1

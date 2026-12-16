@@ -6,5 +6,6 @@ language: Java
 links:
   github: https://github.com/jwcarman/migratory
   docs: https://jwcarman.org/migratory/
+  llms: https://jwcarman.org/migratory/llms.txt
   maven: https://central.sonatype.com/namespace/org.jwcarman.migratory
 ---

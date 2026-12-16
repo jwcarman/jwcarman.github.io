@@ -166,3 +166,16 @@ test('links the J favicon and a phone home-screen icon', async ({ page, request 
   expect(png.readUInt32BE(16)).toBe(180);
   expect(png.readUInt32BE(20)).toBe(180);
 });
+
+test('serves robots.txt and llms.txt for crawlers and agents', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain('Sitemap: https://jwcarman.org/sitemap-index.xml');
+
+  const llms = await request.get('/llms.txt');
+  expect(llms.status()).toBe(200);
+  const text = await llms.text();
+  expect(text).toContain('[Fixture note](https://jwcarman.org/writing/fixture-note/)');
+  expect(text).toContain('[who](https://jwcarman.org/who/)');
+  expect(text).toContain('Guide for agents: https://jwcarman.org/who/llms.txt');
+});

@@ -6,5 +6,6 @@ language: Java
 links:
   github: https://github.com/jwcarman/codec
   docs: https://jwcarman.org/codec/
+  llms: https://jwcarman.org/codec/llms.txt
   maven: https://central.sonatype.com/namespace/org.jwcarman.codec
 ---

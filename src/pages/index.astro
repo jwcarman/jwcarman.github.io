@@ -3,12 +3,11 @@ import { getCollection } from 'astro:content';
 import Hero from '../components/Hero.astro';
 import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { TAGLINE } from '../data/site';
 import Base from '../layouts/Base.astro';
 import { featuredProjects } from '../lib/projects';
 import { postsAbout, visiblePosts } from '../lib/writing';
 
-const TAGLINE =
-  'I write about software, agents, and the judgment around them, and I build open-source tools for Java and AI agents.';
 
 const posts = visiblePosts(await getCollection('writing'));
 const latest = posts.slice(0, 5);

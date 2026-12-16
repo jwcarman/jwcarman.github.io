@@ -24,3 +24,9 @@ test('a future-dated post has no link-preview image', async ({ request }) => {
   const response = await request.get('/og/fixture-future.png');
   expect(response.status()).toBe(404);
 });
+
+test('a future-dated post is not in llms.txt', async ({ request }) => {
+  const text = await (await request.get('/llms.txt')).text();
+  expect(text).toContain('Fixture note');
+  expect(text).not.toContain('Fixture from the future');
+});
