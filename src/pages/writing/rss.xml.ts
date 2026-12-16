@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   const posts = visiblePosts(await getCollection('writing'));
   return rss({
     title: 'James Carman: writing',
-    description: 'Articles and notes by James Carman on software, agents and the judgement around them.',
+    description: 'Articles and notes by James Carman on software, agents, and the judgment around them.',
     site: context.site ?? 'https://jwcarman.org',
     items: posts.map((post) => ({
       title: post.data.title,

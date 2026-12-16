@@ -1,17 +1,23 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const pagesRepos: string[] = JSON.parse(readFileSync(join(root, 'src', 'data', 'pages-repos.json'), 'utf8'));
+const outDir = mkdtempSync(join(tmpdir(), 'jwcarman-org-routes-'));
 let topLevel: string[] = [];
 
 beforeAll(() => {
-  const build = spawnSync('npx', ['astro', 'build', '--outDir', 'dist-routes-test'], { cwd: root, encoding: 'utf8' });
+  const build = spawnSync('npx', ['astro', 'build', '--outDir', outDir], { cwd: root, encoding: 'utf8' });
   expect(build.status, build.stdout + build.stderr).toBe(0);
-  topLevel = readdirSync(join(root, 'dist-routes-test'));
+  topLevel = readdirSync(outDir);
 }, 120_000);
+
+afterAll(() => {
+  rmSync(outDir, { recursive: true, force: true });
+});
 
 describe('top-level routes', () => {
   it('knows which project repos publish docs under jwcarman.org', () => {

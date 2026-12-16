@@ -8,7 +8,7 @@ test.describe('writing index', () => {
   test('lists posts newest first, including future posts in this build', async ({ page }) => {
     await expect(page.locator('h1')).toHaveText('Writing');
     const titles = await page.locator('main article h2, main article h3').allTextContents();
-    expect(titles.slice(0, 4)).toEqual([
+    expect(titles.filter((title) => title.startsWith('Fixture '))).toEqual([
       'Fixture from the future',
       'Fixture note',
       'Fixture wide content',
@@ -84,8 +84,9 @@ test('publishes an RSS feed with full content, newest first', async ({ request }
   expect(response.ok()).toBe(true);
   const feed = await response.text();
   expect(feed).toContain('<title>James Carman: writing</title>');
-  const links = [...feed.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)].map((match) => match[1]);
-  expect(links.slice(0, 2)).toEqual([
+  const links = [...feed.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>/g)].map((match) => match[1] ?? '');
+  expect(links[0]).toBe('https://jwcarman.org/writing/fixture-future/');
+  expect(links.filter((link) => link.includes('/writing/fixture-')).slice(0, 2)).toEqual([
     'https://jwcarman.org/writing/fixture-future/',
     'https://jwcarman.org/writing/fixture-note/',
   ]);

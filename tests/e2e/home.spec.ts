@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const TAGLINE =
-  'I write about software, agents and the judgement around them, and I build open-source tools for Java and AI agents.';
+  'I write about software, agents, and the judgment around them, and I build open-source tools for Java and AI agents.';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');

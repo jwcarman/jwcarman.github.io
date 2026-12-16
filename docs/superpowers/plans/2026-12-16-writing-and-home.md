@@ -124,7 +124,7 @@ tests/fixtures/                        # fixture posts copied in by tests only
 
 **Files:** Create `src/components/Hero.astro`. Rewrite `src/pages/index.astro`, `tests/e2e/home.spec.ts`. Regenerate `public/og.png` in the Aurora style (1200×630, name + tagline on glow).
 
-**Interfaces:** Hero copy: name "James Carman"; tagline (spec placeholder, James to confirm) "I write about software, agents and the judgement around them, and I build open-source tools for Java and AI agents."; buttons "Read the writing" → `/writing/`, "See the projects" → `/projects/`.
+**Interfaces:** Hero copy: name "James Carman"; tagline (spec placeholder, James to confirm) "I write about software, agents and the judgment around them, and I build open-source tools for Java and AI agents."; buttons "Read the writing" → `/writing/`, "See the projects" → `/projects/`.
 
 - [ ] **Step 1: Failing e2e** `home.spec.ts`: h1 "James Carman"; avatar `img[alt="James Carman"]` visible; buttons' hrefs; "Latest writing" section shows ≤ 5 posts, first is the newest and is the lead card; "Featured projects" shows exactly the `featured: true` projects (who, nessy, roux) with link to `/projects/`; meta/canonical/OG tests from the old spec; no scripts; 375px no scroll; dark background differs; under `reducedMotion: 'reduce'` the glow element's computed `animation-name` is `none`.
 - [ ] **Step 2: Run** — Expected: FAIL.
