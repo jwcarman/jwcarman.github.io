@@ -1,0 +1,10 @@
+---
+name: codec
+pitch: "Type-safe serialization abstraction for Java — pluggable Jackson, Gson, and Protobuf backends, codec composition with built-in compression, and Spring Boot auto-configuration"
+category: java
+language: Java
+links:
+  github: https://github.com/jwcarman/codec
+  docs: https://jwcarman.github.io/codec/
+  maven: https://central.sonatype.com/namespace/org.jwcarman.codec
+---

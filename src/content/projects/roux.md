@@ -1,0 +1,11 @@
+---
+name: roux
+pitch: "The base for Go + React business apps, built for coding agents: sign-in, roles and permissions, the team, Problem Details errors, paging, forms and tables, with an Agent Skill for Claude Code."
+category: app-foundations
+language: TypeScript
+links:
+  github: https://github.com/jwcarman/roux
+  docs: https://jwcarman.github.io/roux/
+featured: true
+sort: 1
+---
