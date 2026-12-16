@@ -73,15 +73,19 @@ test('animates the hero glow, but not under reduced motion', async ({ page }) =>
   expect(await animation()).toBe('none');
 });
 
-test('loads at most 150 KB of web fonts', async ({ page }) => {
-  let fontBytes = 0;
-  page.on('response', async (response) => {
-    if (response.request().resourceType() === 'font') {
-      fontBytes += (await response.body()).length;
+test('loads at most 150 KB of web fonts', async ({ browser, baseURL }) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const fontSizes: Promise<number>[] = [];
+  page.on('response', (response) => {
+    if (response.request().resourceType() === 'font' && response.status() === 200) {
+      fontSizes.push(response.body().then((body) => body.length));
     }
   });
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto(`${baseURL}/`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
+  const fontBytes = (await Promise.all(fontSizes)).reduce((sum, size) => sum + size, 0);
+  await context.close();
   expect(fontBytes).toBeGreaterThan(0);
   expect(fontBytes).toBeLessThanOrEqual(150 * 1024);
 });
