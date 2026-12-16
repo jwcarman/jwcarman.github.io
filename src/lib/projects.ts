@@ -33,3 +33,7 @@ export function groupProjects<P extends ProjectLike>(entries: readonly P[]): Pro
     projects: entries.filter((entry) => entry.data.category === category.id).sort(compareProjects),
   })).filter((group) => group.projects.length > 0);
 }
+
+export function featuredProjects<P extends ProjectLike>(entries: readonly P[]): P[] {
+  return entries.filter((entry) => entry.data.featured).sort(compareProjects);
+}

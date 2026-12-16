@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.png';
+
+interface Props {
+  tagline: string;
+}
+
+const { tagline } = Astro.props;
+---
+
+<section class="hero page">
+  <Image class="avatar" src={avatar} alt="James Carman" width={112} height={112} loading="eager" />
+  <h1>James Carman</h1>
+  <p class="tagline">{tagline}</p>
+  <p class="actions">
+    <a class="button primary" href="/writing/">Read the writing</a>
+    <a class="button" href="/projects/">See the projects</a>
+  </p>
+</section>
+
+<style>
+  .hero {
+    padding-top: clamp(3rem, 9vw, 6.5rem);
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+
+  .avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--glow-1), var(--glow-3) 55%, var(--glow-2));
+    object-fit: cover;
+  }
+
+  h1 {
+    margin: 1.5rem 0 1rem;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 9vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .tagline {
+    max-width: 36rem;
+    margin: 0 0 2rem;
+    color: var(--ink);
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    line-height: 1.5;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+  }
+</style>

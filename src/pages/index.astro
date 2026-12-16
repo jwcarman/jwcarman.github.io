@@ -1,22 +1,67 @@
 ---
 import { getCollection } from 'astro:content';
-import CategorySection from '../components/CategorySection.astro';
-import Intro from '../components/Intro.astro';
+import Hero from '../components/Hero.astro';
+import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import Base from '../layouts/Base.astro';
-import { groupProjects } from '../lib/projects';
+import { featuredProjects } from '../lib/projects';
+import { postsAbout, visiblePosts } from '../lib/writing';
 
-const groups = groupProjects(await getCollection('projects'));
+const TAGLINE =
+  'I write about software, agents and the judgement around them, and I build open-source tools for Java and AI agents.';
+
+const posts = visiblePosts(await getCollection('writing'));
+const latest = posts.slice(0, 5);
+const featured = featuredProjects(await getCollection('projects'));
 ---
 
-<Base
-  title="James Carman — Open Source"
-  description="Open-source Java, Spring Boot and agent tooling by James Carman."
->
+<Base title="James Carman" description={TAGLINE} glow="hero">
   <main>
-    <Intro />
-    {groups.map((group) => <CategorySection group={group} />)}
+    <Hero tagline={TAGLINE} />
+    {
+      latest.length > 0 && (
+        <section class="page block" aria-labelledby="latest-writing">
+          <div class="block-head">
+            <h2 class="section-title" id="latest-writing">Latest writing</h2>
+            <a href="/writing/">All writing</a>
+          </div>
+          <div class="latest">
+            {latest.map((post, index) => <PostCard post={post} lead={index === 0} />)}
+          </div>
+        </section>
+      )
+    }
+    <section class="page block" aria-labelledby="featured-projects">
+      <div class="block-head">
+        <h2 class="section-title" id="featured-projects">Featured projects</h2>
+        <a href="/projects/">All projects</a>
+      </div>
+      <div class="cards">
+        {featured.map((project) => <ProjectCard project={project} posts={postsAbout(posts, project.id)} />)}
+      </div>
+    </section>
   </main>
-  <footer>
-    <p>© {new Date().getFullYear()} James Carman</p>
-  </footer>
 </Base>
+
+<style>
+  .block {
+    margin-bottom: 4rem;
+  }
+
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .block-head a {
+    font-weight: 600;
+  }
+
+  .latest {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+  }
+</style>

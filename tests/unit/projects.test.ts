@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CategoryId } from '../../src/lib/categories';
-import { groupProjects, type ProjectLike } from '../../src/lib/projects';
+import { featuredProjects, groupProjects, type ProjectLike } from '../../src/lib/projects';
 
 function project(name: string, category: CategoryId, extra: { featured?: boolean; sort?: number } = {}): ProjectLike {
   return { id: name, data: { name, category, featured: extra.featured ?? false, sort: extra.sort } };
@@ -35,5 +35,18 @@ describe('groupProjects', () => {
     const result = groupProjects([project('beta', 'java'), project('alpha', 'java')]);
 
     expect(result[0]?.projects.map((p) => p.data.name)).toEqual(['alpha', 'beta']);
+  });
+});
+
+describe('featuredProjects', () => {
+  it('returns only featured projects, by sort then name, across categories', () => {
+    const result = featuredProjects([
+      project('who', 'spring-boot', { featured: true, sort: 1 }),
+      project('codec', 'java'),
+      project('roux', 'app-foundations', { featured: true, sort: 1 }),
+      project('nessy', 'agents', { featured: true }),
+    ]);
+
+    expect(result.map((entry) => entry.data.name)).toEqual(['roux', 'who', 'nessy']);
   });
 });

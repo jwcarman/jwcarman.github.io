@@ -12,7 +12,7 @@
   --glow-1: #7b5cff;
   --glow-2: #00b8a9;
   --glow-3: #3d6bff;
-  --glow-strength: 0.55;
+  --glow-strength: 0.38;
   --display: 'Unbounded Variable', 'Figtree Variable', system-ui, sans-serif;
   --sans: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius-lg: 22px;
@@ -30,7 +30,7 @@
     --muted: #a8a2c8;
     --rule: rgb(238 234 255 / 11%);
     --link: #b6a6ff;
-    --glow-strength: 0.8;
+    --glow-strength: 0.7;
   }
 }
 
@@ -115,6 +115,40 @@ img {
   left: 38%;
   top: 40%;
   background: var(--glow-3);
+}
+
+.glow.hero {
+  height: 48rem;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+.glow.hero span {
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+.glow.hero span:nth-child(2) {
+  animation-duration: 31s;
+  animation-direction: alternate-reverse;
+}
+
+.glow.hero span:nth-child(3) {
+  animation-duration: 37s;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(6rem, 3rem, 0) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow.hero span {
+    animation: none;
+  }
 }
 
 .glow.band {
