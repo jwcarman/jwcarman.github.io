@@ -1,6 +1,6 @@
 ---
 name: continuum
-pitch: "Durable computation coordination for Java — one computation, one eventual result, any number of durable continuations"
+pitch: "Durable computation coordination for Java: one computation, one eventual result, any number of durable continuations"
 category: java
 language: Java
 links:

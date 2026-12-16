@@ -4,16 +4,15 @@ import { formatDate } from '../lib/writing';
 
 interface Props {
   post: CollectionEntry<'writing'>;
-  lead?: boolean;
   heading?: 'h2' | 'h3';
 }
 
-const { post, lead = false, heading = 'h3' } = Astro.props;
+const { post, heading = 'h3' } = Astro.props;
 const { title, description, date, kind } = post.data;
 const Heading = heading;
 ---
 
-<article class:list={['card', 'post-card', { lead }]}>
+<article class="card post-card">
   <p class="meta">
     <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
     {kind === 'note' && <span class="badge">Note</span>}
@@ -29,10 +28,6 @@ const Heading = heading;
     flex-direction: column;
   }
 
-  .post-card.lead {
-    grid-row: span 2;
-    background: linear-gradient(160deg, color-mix(in srgb, var(--glow-1) 20%, var(--surface)), var(--surface));
-  }
 
   .meta {
     display: flex;
@@ -59,13 +54,6 @@ const Heading = heading;
     font-weight: 700;
   }
 
-  .lead .title {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
 
   .title a {
     color: var(--ink);

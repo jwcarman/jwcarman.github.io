@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingMinutes } from '../lib/writing';
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+}
+
+const { post } = Astro.props;
+const { title, subtitle, description, date } = post.data;
+const minutes = readingMinutes(post.body ?? '');
+---
+
+<article class="card lead">
+  <p class="meta">
+    <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+    <span aria-hidden="true">·</span>
+    <span>{minutes} min read</span>
+  </p>
+  <h3 class="title"><a href={`/writing/${post.id}/`}>{title}</a></h3>
+  <p class="description">{subtitle ?? description}</p>
+  <span class="cue" aria-hidden="true">Read the article</span>
+</article>
+
+<style>
+  .lead {
+    position: relative;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--glow-1) 20%, var(--surface)), var(--surface) 70%);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .title {
+    max-width: 36ch;
+    margin: 0 0 0.75rem;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* The whole card is the link target. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .lead:has(.title a:focus-visible) {
+    outline: 2px solid var(--glow-1);
+    outline-offset: 3px;
+  }
+
+  .lead:hover {
+    border-color: color-mix(in srgb, var(--glow-1) 45%, var(--rule));
+  }
+
+  .description {
+    max-width: 65ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  .cue {
+    display: inline-block;
+    margin-top: 1.1rem;
+    color: var(--link);
+    font-weight: 600;
+  }
+
+  .lead:hover .cue {
+    text-decoration: underline;
+  }
+</style>

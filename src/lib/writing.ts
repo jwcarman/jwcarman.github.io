@@ -51,3 +51,23 @@ const DATE_FORMAT = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZo
 export function formatDate(date: Date): string {
   return DATE_FORMAT.format(date);
 }
+
+/** What the home page needs from a post to choose its lead. */
+export interface HomePostLike extends PostLike {
+  readonly data: PostLike['data'] & { readonly kind: 'article' | 'note' };
+}
+
+export interface HomeLineup<P> {
+  readonly lead: P | undefined;
+  readonly rest: P[];
+}
+
+/**
+ * The home page's latest writing: the newest article as the full-width lead (a note never leads),
+ * then the next three posts of either kind, newest first.
+ */
+export function homeLineup<P extends HomePostLike>(posts: readonly P[]): HomeLineup<P> {
+  const sorted = newestFirst(posts);
+  const lead = sorted.find((post) => post.data.kind === 'article');
+  return { lead, rest: sorted.filter((post) => post !== lead).slice(0, 3) };
+}

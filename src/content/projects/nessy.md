@@ -1,6 +1,6 @@
 ---
 name: nessy
-pitch: "Nessy — an AI agent harness framework for Java"
+pitch: "An AI agent harness framework for Java"
 category: agents
 language: Java
 links:

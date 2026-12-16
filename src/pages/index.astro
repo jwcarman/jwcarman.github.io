@@ -1,16 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import Hero from '../components/Hero.astro';
+import LeadArticle from '../components/LeadArticle.astro';
 import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { TAGLINE } from '../data/site';
 import Base from '../layouts/Base.astro';
 import { featuredProjects } from '../lib/projects';
-import { postsAbout, visiblePosts } from '../lib/writing';
+import { homeLineup, postsAbout, visiblePosts } from '../lib/writing';
 
 
 const posts = visiblePosts(await getCollection('writing'));
-const latest = posts.slice(0, 5);
+const { lead, rest } = homeLineup(posts);
 const featured = featuredProjects(await getCollection('projects'));
 ---
 
@@ -18,15 +19,22 @@ const featured = featuredProjects(await getCollection('projects'));
   <main>
     <Hero tagline={TAGLINE} />
     {
-      latest.length > 0 && (
+      (lead || rest.length > 0) && (
         <section class="page block" aria-labelledby="latest-writing">
           <div class="block-head">
             <h2 class="section-title" id="latest-writing">Latest writing</h2>
             <a href="/writing/">All writing</a>
           </div>
-          <div class="latest">
-            {latest.map((post, index) => <PostCard post={post} lead={index === 0} />)}
-          </div>
+          {lead && <LeadArticle post={lead} />}
+          {
+            rest.length > 0 && (
+              <div class="latest">
+                {rest.map((post) => (
+                  <PostCard post={post} />
+                ))}
+              </div>
+            )
+          }
         </section>
       )
     }
@@ -59,6 +67,7 @@ const featured = featuredProjects(await getCollection('projects'));
   }
 
   .latest {
+    margin-top: 1rem;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: 1rem;

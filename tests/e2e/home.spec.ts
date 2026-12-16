@@ -18,14 +18,27 @@ test('points to the writing and the projects', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'See the projects' })).toHaveAttribute('href', '/projects/');
 });
 
-test('shows the latest writing with the newest post as the lead', async ({ page }) => {
+test('leads the latest writing with the newest article, full width', async ({ page }) => {
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Latest writing' }) });
-  const cards = section.locator('article');
-  expect(await cards.count()).toBeGreaterThan(0);
-  expect(await cards.count()).toBeLessThanOrEqual(5);
-  await expect(cards.first()).toHaveClass(/lead/);
-  await expect(cards.first()).toContainText('Fixture from the future');
+  const lead = section.locator('article.lead');
+  await expect(lead).toHaveCount(1);
+  await expect(lead).toContainText('Fixture from the future');
+  await expect(lead).toContainText(/\d+ min read/);
+  await expect(lead.getByRole('link', { name: 'Fixture from the future' })).toHaveAttribute('href', '/writing/fixture-future/');
+  await expect(lead.locator('.badge')).toHaveCount(0);
+
+  const leadBox = await lead.boundingBox();
+  const sectionBox = await section.locator('.block-head').boundingBox();
+  expect(leadBox?.width).toBeCloseTo(sectionBox?.width ?? 0, 0);
   await expect(section.getByRole('link', { name: 'All writing' })).toHaveAttribute('href', '/writing/');
+});
+
+test('shows the next three posts in one row below the lead', async ({ page }) => {
+  const section = page.locator('section', { has: page.getByRole('heading', { name: 'Latest writing' }) });
+  const cards = section.locator('.latest article');
+  await expect(cards).toHaveCount(3);
+  const tops = await cards.evaluateAll((elements) => elements.map((element) => Math.round(element.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
 });
 
 test('shows exactly the featured projects', async ({ page }) => {
