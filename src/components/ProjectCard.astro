@@ -19,6 +19,10 @@ const linkList = [
   <p class="pitch">{pitch}</p>
   <p class="meta">
     <span class="language">{language}</span>
-    {linkList.map((link) => <a href={link.href} rel="noopener">{link.label}</a>)}
+    {linkList.map((link) => (
+      <a href={link.href} rel="noopener" aria-label={`${name} ${link.label}`}>
+        {link.label}
+      </a>
+    ))}
   </p>
 </article>

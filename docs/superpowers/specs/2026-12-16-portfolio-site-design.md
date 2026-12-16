@@ -32,7 +32,9 @@ so the page leads with the project catalog; the personal intro stays short.
 
 ## Constraints
 
-- Hosted on Cloudflare (the domain already resolves through Cloudflare).
+- Hosted on GitHub Pages as the `jwcarman.github.io` user site, so project docs
+  inherit the domain (`jwcarman.org/<project>`). DNS stays at Cloudflare.
+  (Changed 2026-12-16 from Cloudflare hosting, at James's request.)
 - React is the component language where components are needed.
 - Owner's global rules: no warning suppression, no star imports.
 
@@ -90,11 +92,12 @@ Java, Spring Boot & agent tooling — open source.
 
 ### Hosting
 
-- New repo `jwcarman.org`, branch `main`.
-- Cloudflare builds and serves on every push to `main`, with preview
-  deployments for branches. The custom domain jwcarman.org (and www redirect)
-  is attached in the Cloudflare dashboard by James; the README documents the
-  exact steps.
+- Repo `jwcarman/jwcarman.github.io` (the user site; the 2020 Jekyll blog was
+  renamed to `jwcarman.github.io-2020-blog` and archived), branch `main`.
+- Every push to `main` runs the tests, then builds with `withastro/action` and
+  deploys with `actions/deploy-pages`.
+- James attaches the custom domain jwcarman.org in the repo's Pages settings and
+  sets the DNS records in Cloudflare; the README documents the exact records.
 
 ## Left to the builder
 
@@ -102,5 +105,3 @@ Java, Spring Boot & agent tooling — open source.
   light/dark constraint.
 - Category names and ordering, and the seed list of projects, for James to
   review before going live.
-- Cloudflare Workers static assets vs. Pages, whichever Cloudflare currently
-  recommends for Astro static output.

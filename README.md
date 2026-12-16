@@ -1,7 +1,7 @@
 # jwcarman.org
 
 The portfolio of James Carman's open-source projects, served at <https://jwcarman.org>.
-It is a single static page built with [Astro](https://astro.build) and hosted on Cloudflare.
+It is a single static page built with [Astro](https://astro.build) and hosted on GitHub Pages.
 
 ## Adding or changing a project
 
@@ -44,23 +44,27 @@ Categories and their headings live in `src/lib/categories.ts`.
 | `npm run build` | Type-check and build to `dist/` |
 | `npm test` | Unit tests and content-validation tests (Vitest) |
 | `npm run test:e2e` | Builds the site and checks the page in Chromium (Playwright) |
-| `npm run deploy` | Deploys `dist/` to Cloudflare from your machine (needs `npx cf login`) |
 
-## Hosting on Cloudflare
+## Hosting on GitHub Pages
 
-The site is an assets-only Cloudflare Worker named `jwcarman-org` (see `cloudflare.config.ts`); there is
-no server code.
+This repo is the `jwcarman.github.io` user site. Every push to `main` runs the tests and, if they pass,
+builds the site and deploys it to GitHub Pages (`.github/workflows/deploy.yml`). Pull requests run the
+same tests (`.github/workflows/ci.yml`).
 
-One-time setup in the Cloudflare dashboard:
+Because this is the *user* site, its custom domain is inherited by every project site on the account:
+once `jwcarman.org` is set here, `jwcarman.github.io/who` is served at `jwcarman.org/who`, and the old
+`github.io` URLs redirect.
 
-1. **Workers & Pages → Create application → Import a repository**, and pick `jwcarman/jwcarman.org`.
-2. Production branch: `main`.
-   Build command: `npm run build`.
-   Deploy command: `npx cf deploy dist`.
-3. Save and deploy, then open the `workers.dev` preview URL and check the page.
-4. **Settings → Domains & Routes → Add → Custom domain**: add `jwcarman.org` and `www.jwcarman.org`.
-   Remove the old DNS records that point the domain at the GoDaddy Website Builder when Cloudflare asks.
-5. Redirect `www` to the apex with a **Rules → Redirect Rules** rule
-   (`www.jwcarman.org/*` → `https://jwcarman.org/${1}`, 301).
+One-time setup:
 
-After that, every push to `main` deploys, and other branches get preview URLs.
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. **DNS in Cloudflare** for `jwcarman.org`, all records **DNS only** (grey cloud) to start:
+   - Delete the existing apex and `www` records that point at the GoDaddy Website Builder.
+   - `A` `jwcarman.org` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `AAAA` `jwcarman.org` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - `CNAME` `www` → `jwcarman.github.io`
+3. **Settings → Pages → Custom domain:** enter `jwcarman.org` and save. When the certificate is issued
+   (minutes to an hour), tick **Enforce HTTPS**. GitHub redirects `www.jwcarman.org` to the apex itself.
+4. Optional, once HTTPS works: switch the records to **Proxied** (orange cloud) and set Cloudflare
+   **SSL/TLS → Full** so Cloudflare's caching and traffic analytics apply. Never use **Flexible**: with
+   Enforce HTTPS on, it causes a redirect loop.

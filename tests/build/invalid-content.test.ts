@@ -5,7 +5,7 @@ import { basename, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const projectRoot = resolve(import.meta.dirname, '..', '..');
-const skipped = new Set(['node_modules', 'dist', '.git', '.astro', '.superpowers', 'test-results']);
+const skipped = new Set(['node_modules', 'dist', '.git', '.astro', '.superpowers', 'test-results', 'playwright-report']);
 const tempDirs: string[] = [];
 
 function buildWithProjectFile(fileName: string, contents: string): { status: number | null; output: string } {
@@ -66,6 +66,7 @@ describe('project content validation', () => {
     );
 
     expect(result.status).not.toBe(0);
+    expect(result.output).toContain('nogithub.md');
     expect(result.output).toContain('github');
   });
 });

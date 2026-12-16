@@ -24,7 +24,7 @@ function compareProjects(a: ProjectLike, b: ProjectLike): number {
   if (sortA !== sortB) {
     return sortA - sortB;
   }
-  return a.data.name.localeCompare(b.data.name);
+  return a.data.name.localeCompare(b.data.name, 'en');
 }
 
 export function groupProjects<P extends ProjectLike>(entries: readonly P[]): ProjectGroup<P>[] {
