@@ -61,6 +61,10 @@ approval to publish. Short notes can be written straight in this repo.
 `/og/<slug>.png` (`src/lib/og-image.ts`). A post with an `image` uses that image instead. Other pages use
 `public/og.png`.
 
+**Analytics.** Every page loads Cloudflare Web Analytics (cookieless, no banner needed), the
+site's only script. It is left out of `npm run dev` and of any build run with `ANALYTICS=off`, which
+the end-to-end tests use. Stats are in the Cloudflare dashboard under Web Analytics.
+
 **Scheduled posts.** The deploy workflow rebuilds every day at 11:17 UTC, so a post with a future
 `date` appears on that day. GitHub pauses scheduled workflows in a repository with no activity for
 60 days; re-enable it under Actions if that happens. To preview a scheduled post before its date,

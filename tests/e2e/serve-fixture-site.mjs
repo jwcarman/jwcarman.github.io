@@ -18,7 +18,7 @@ cpSync(join(root, 'tests', 'fixtures', 'writing'), join(dir, 'src', 'content', '
 const build = spawnSync('npx', ['astro', 'build'], {
   cwd: dir,
   stdio: 'inherit',
-  env: { ...process.env, INCLUDE_FUTURE_POSTS: includeFuture },
+  env: { ...process.env, INCLUDE_FUTURE_POSTS: includeFuture, ANALYTICS: 'off' },
 });
 if (build.status !== 0) {
   process.exit(build.status ?? 1);

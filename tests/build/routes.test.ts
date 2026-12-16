@@ -9,8 +9,19 @@ const pagesRepos: string[] = JSON.parse(readFileSync(join(root, 'src', 'data', '
 const outDir = mkdtempSync(join(tmpdir(), 'jwcarman-org-routes-'));
 let topLevel: string[] = [];
 
+function productionEnv(): NodeJS.ProcessEnv {
+  const vitestOnly = new Set(['NODE_ENV', 'MODE', 'DEV', 'PROD', 'SSR', 'BASE_URL']);
+  return Object.fromEntries(Object.entries(process.env).filter(([key]) => !vitestOnly.has(key)));
+}
+
 beforeAll(() => {
-  const build = spawnSync('npx', ['astro', 'build', '--outDir', outDir], { cwd: root, encoding: 'utf8' });
+  const build = spawnSync('npx', ['astro', 'build', '--outDir', outDir], {
+    cwd: root,
+    encoding: 'utf8',
+    // Vitest sets NODE_ENV, MODE, DEV, PROD, SSR and BASE_URL for its own runs, and Astro would
+    // read them as a dev build; build the way the deploy does.
+    env: productionEnv(),
+  });
   expect(build.status, build.stdout + build.stderr).toBe(0);
   topLevel = readdirSync(outDir);
 }, 120_000);
@@ -28,5 +39,19 @@ describe('top-level routes', () => {
   it('never shadow a project docs site', () => {
     expect(topLevel).toEqual(expect.arrayContaining(['writing', 'projects']));
     expect(topLevel.filter((entry) => pagesRepos.includes(entry))).toEqual([]);
+  });
+});
+
+describe('analytics', () => {
+  const pages = ['index.html', join('writing', 'index.html'), join('projects', 'index.html')];
+
+  it('loads the Cloudflare Web Analytics beacon, and no other script, on every page', () => {
+    for (const page of pages) {
+      const html = readFileSync(join(outDir, page), 'utf8');
+      const scripts = html.match(/<script\b[^>]*>/g) ?? [];
+      expect(scripts, page).toHaveLength(1);
+      expect(scripts[0], page).toContain('src="https://static.cloudflareinsights.com/beacon.min.js"');
+      expect(scripts[0], page).toContain('affb443fd82540ddaef22bf23665499e');
+    }
   });
 });

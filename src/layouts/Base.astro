@@ -39,6 +39,9 @@ const nav = [
 ];
 const isCurrent = (href: string) => path.startsWith(href);
 const year = new Date().getFullYear();
+// Cloudflare Web Analytics: cookieless page-view counts. Left out of `astro dev` and of
+// builds with ANALYTICS=off (the end-to-end tests), so neither counts as a visit.
+const analytics = !import.meta.env.DEV && process.env.ANALYTICS !== 'off';
 ---
 
 <!doctype html>
@@ -106,5 +109,15 @@ const year = new Date().getFullYear();
         </ul>
       </div>
     </footer>
+    {
+      analytics && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "affb443fd82540ddaef22bf23665499e"}'
+        />
+      )
+    }
   </body>
 </html>
