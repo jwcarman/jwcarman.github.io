@@ -152,3 +152,17 @@ for (const moment of ['start', 'end'] as const) {
     expect(contrast).toBeGreaterThanOrEqual(4.5);
   });
 }
+
+test('links the J favicon and a phone home-screen icon', async ({ page, request }) => {
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/apple-touch-icon.png');
+
+  const svg = await (await request.get('/favicon.svg')).text();
+  expect(svg).toContain('<path');
+  expect(svg).not.toContain('<text');
+
+  const png = await (await request.get('/apple-touch-icon.png')).body();
+  expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
+  expect(png.readUInt32BE(16)).toBe(180);
+  expect(png.readUInt32BE(20)).toBe(180);
+});

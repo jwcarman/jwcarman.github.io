@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    rect { fill: #b4441c; }
-    text { fill: #fbfaf7; }
-    @media (prefers-color-scheme: dark) { rect { fill: #f08a5d; } text { fill: #14161a; } }
-  </style>
-  <rect width="64" height="64" rx="14" />
-  <text x="32" y="43" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="28" font-weight="700">jc</text>
-</svg>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="satori_pattern_id_0" x="0" y="0" width="1" height="1" patternUnits="objectBoundingBox"><linearGradient id="satori_biid_0" x1="-4.996003610813204e-16" y1="4.996003610813214e-16" x2="1.0000000000000004" y2="0.9999999999999996" spreadMethod="pad"><stop offset="0%" stop-color="#7b5cff"/><stop offset="55.00000000000001%" stop-color="#3d6bff"/><stop offset="100%" stop-color="#00b8a9"/></linearGradient><rect x="0" y="0" width="64" height="64" fill="url(#satori_biid_0)"/></pattern></defs><mask id="satori_om-id" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/></mask><path x="0" y="0" width="64" height="64" fill="url(#satori_pattern_id_0)" d="M15.36,0 h33.28 a15.36,15.36 0 0 1 15.36,15.36 v33.28 a15.36,15.36 0 0 1 -15.36,15.36 h-33.28 a15.36,15.36 0 0 1 -15.36,-15.36 v-33.28 a15.36,15.36 0 0 1 15.36,-15.36"/><g><path fill="#ffffff" d="M16.5 32.9L16.4 31.2L25.5 31.2L25.5 32.1Q25.5 35.4 26.7 37.1Q28 38.8 31.1 38.8L31.1 38.8Q34 38.8 35.4 37.2Q36.7 35.6 36.7 32.9L36.7 32.9L36.7 16.2L45.9 16.2L45.9 33.3Q45.9 37.4 44.1 40.4Q42.2 43.4 38.9 45Q35.5 46.7 31.1 46.7L31.1 46.7Q26.7 46.7 23.4 45Q20.1 43.3 18.3 40.2Q16.5 37.1 16.5 32.9L16.5 32.9Z "/></g></svg>
