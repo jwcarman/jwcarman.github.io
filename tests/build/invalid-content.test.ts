@@ -1,14 +1,14 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const projectRoot = resolve(import.meta.dirname, '..', '..');
 const skipped = new Set(['node_modules', 'dist', '.git', '.astro', '.superpowers', 'test-results', 'playwright-report']);
 const tempDirs: string[] = [];
 
-function buildWithProjectFile(fileName: string, contents: string): { status: number | null; output: string } {
+function buildWithFile(relativePath: string, contents: string): { status: number | null; output: string } {
   const dir = mkdtempSync(join(tmpdir(), 'jwcarman-org-build-'));
   tempDirs.push(dir);
   cpSync(projectRoot, dir, {
@@ -16,7 +16,9 @@ function buildWithProjectFile(fileName: string, contents: string): { status: num
     filter: (source) => !skipped.has(basename(source)),
   });
   symlinkSync(join(projectRoot, 'node_modules'), join(dir, 'node_modules'));
-  writeFileSync(join(dir, 'src', 'content', 'projects', fileName), contents);
+  const target = join(dir, relativePath);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, contents);
   const result = spawnSync('npx', ['astro', 'build'], { cwd: dir, encoding: 'utf8' });
   return { status: result.status, output: `${result.stdout}\n${result.stderr}` };
 }
@@ -29,8 +31,8 @@ afterEach(() => {
 
 describe('project content validation', () => {
   it('fails the build for an unknown category', { timeout: 120_000 }, () => {
-    const result = buildWithProjectFile(
-      'bad.md',
+    const result = buildWithFile(
+      'src/content/projects/bad.md',
       [
         '---',
         'name: bad',
@@ -50,8 +52,8 @@ describe('project content validation', () => {
   });
 
   it('fails the build when the github link is missing', { timeout: 120_000 }, () => {
-    const result = buildWithProjectFile(
-      'nogithub.md',
+    const result = buildWithFile(
+      'src/content/projects/nogithub.md',
       [
         '---',
         'name: nogithub',
@@ -68,5 +70,28 @@ describe('project content validation', () => {
     expect(result.status).not.toBe(0);
     expect(result.output).toContain('nogithub.md');
     expect(result.output).toContain('github');
+  });
+
+});
+
+describe('writing content validation', () => {
+  it('fails the build when a post names a project that does not exist', { timeout: 120_000 }, () => {
+    const result = buildWithFile(
+      'src/content/writing/badref/index.md',
+      ['---', 'title: Bad reference', 'description: Names a missing project.', 'date: 2026-12-01', 'projects: [nosuchproject]', '---', '', 'Body.', ''].join('\n'),
+    );
+
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('nosuchproject');
+  });
+
+  it('fails the build when a post has no description', { timeout: 120_000 }, () => {
+    const result = buildWithFile(
+      'src/content/writing/nodesc/index.md',
+      ['---', 'title: No description', 'date: 2026-12-01', '---', '', 'Body.', ''].join('\n'),
+    );
+
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('description');
   });
 });
