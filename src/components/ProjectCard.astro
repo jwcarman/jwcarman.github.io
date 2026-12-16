@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { name, pitch, language, links, featured } = Astro.props.project.data;
+const linkList = [
+  { label: 'Docs', href: links.docs },
+  { label: 'GitHub', href: links.github },
+  { label: 'Maven', href: links.maven },
+  { label: 'npm', href: links.npm },
+].filter((link): link is { label: string; href: string } => link.href !== undefined);
+---
+
+<article class:list={['card', { featured }]}>
+  <h3>{name}</h3>
+  <p class="pitch">{pitch}</p>
+  <p class="meta">
+    <span class="language">{language}</span>
+    {linkList.map((link) => <a href={link.href} rel="noopener">{link.label}</a>)}
+  </p>
+</article>

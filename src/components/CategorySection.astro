@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { ProjectGroup } from '../lib/projects';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  group: ProjectGroup<CollectionEntry<'projects'>>;
+}
+
+const { category, projects } = Astro.props.group;
+---
+
+<section class="category" aria-labelledby={`category-${category.id}`}>
+  <h2 id={`category-${category.id}`}>{category.heading}</h2>
+  <div class="cards">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</section>

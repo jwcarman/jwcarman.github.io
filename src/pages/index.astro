@@ -1,16 +1,22 @@
 ---
+import { getCollection } from 'astro:content';
+import CategorySection from '../components/CategorySection.astro';
+import Intro from '../components/Intro.astro';
+import Base from '../layouts/Base.astro';
+import { groupProjects } from '../lib/projects';
+
+const groups = groupProjects(await getCollection('projects'));
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="James Carman — Open Source"
+  description="Open-source Java, Spring Boot and agent tooling by James Carman."
+>
+  <main>
+    <Intro />
+    {groups.map((group) => <CategorySection group={group} />)}
+  </main>
+  <footer>
+    <p>© {new Date().getFullYear()} James Carman</p>
+  </footer>
+</Base>
