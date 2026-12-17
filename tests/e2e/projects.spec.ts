@@ -26,7 +26,7 @@ test('shows the flagships first, each only once', async ({ page }) => {
 });
 
 test('shows a project logo beside its name, and none where a project has no logo', async ({ page }) => {
-  for (const name of ['nessy', 'who', 'roux', 'bulla', 'a2ui-chakra', 'specular', 'methodical', 'migratory']) {
+  for (const name of ['nessy', 'who', 'roux', 'bulla', 'a2ui-chakra', 'specular', 'methodical', 'migratory', 'mimeo']) {
     const logo = card(page, name).locator('img.logo');
     await expect(logo).toBeVisible();
     await expect(logo).toHaveAttribute('alt', '');
