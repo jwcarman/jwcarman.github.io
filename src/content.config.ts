@@ -25,7 +25,11 @@ const projects = defineCollection({
             "Write the Maven artifact as group:artifact",
           )
           .optional(),
-        npm: z.url().optional(),
+        // The npm package the card shows the latest version of, by name.
+      npm: z
+        .string()
+        .regex(/^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/, 'Write the npm package by its name')
+        .optional(),
         llms: z.url().optional(),
       }),
       featured: z.boolean().default(false),

@@ -16,9 +16,13 @@ cpSync(root, dir, { recursive: true, filter: (source) => !skipped.has(basename(s
 symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'));
 cpSync(join(root, 'tests', 'fixtures', 'writing'), join(dir, 'src', 'content', 'writing'), { recursive: true });
 
-// A stand-in for Maven Central: who's starter is at 9.9.9, and every other artifact is missing.
+// A stand-in for Maven Central and the npm registry: who's starter is at 9.9.9 and a2ui-chakra
+// at 9.8.7; every other artifact and package is missing.
 const central = createServer((request, response) => {
-  if (request.url === '/org/jwcarman/who/who-spring-boot-starter/maven-metadata.xml') {
+  if (request.url === '/@jwcarman%2fa2ui-chakra/latest') {
+    response.setHeader('Content-Type', 'application/json');
+    response.end(JSON.stringify({ name: '@jwcarman/a2ui-chakra', version: '9.8.7' }));
+  } else if (request.url === '/org/jwcarman/who/who-spring-boot-starter/maven-metadata.xml') {
     response.end('<metadata><versioning><release>9.9.9</release></versioning></metadata>');
   } else {
     response.statusCode = 404;
@@ -36,6 +40,7 @@ const status = await new Promise((done) => {
       INCLUDE_FUTURE_POSTS: includeFuture,
       ANALYTICS: 'off',
       MAVEN_CENTRAL_URL: `http://127.0.0.1:${central.address().port}`,
+      NPM_REGISTRY_URL: `http://127.0.0.1:${central.address().port}`,
     },
   }).on('close', done);
 });

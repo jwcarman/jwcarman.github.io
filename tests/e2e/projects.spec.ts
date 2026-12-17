@@ -104,3 +104,29 @@ test.describe('Maven Central version', () => {
     await expect(page.locator('#roux').getByRole('link', { name: /Maven Central/ })).toHaveCount(0);
   });
 });
+
+test.describe('npm version', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/projects/');
+  });
+
+  test('shows the version npm tags latest, linking the package page', async ({ page }) => {
+    const npm = page.locator('#a2ui-chakra').getByRole('link', { name: 'a2ui-chakra on npm, version 9.8.7' });
+    await expect(npm).toHaveAttribute('href', 'https://www.npmjs.com/package/@jwcarman/a2ui-chakra');
+    await expect(npm).toHaveText(/npm\s*9\.8\.7/);
+  });
+
+  test('still links npm when the registry lists no version', async ({ page }) => {
+    const npm = page.locator('#a2ui-surface-schema').getByRole('link', { name: 'a2ui-surface-schema on npm' });
+    await expect(npm).toHaveAttribute('href', 'https://www.npmjs.com/package/@jwcarman/a2ui-surface-schema');
+    await expect(npm).toHaveText('npm');
+  });
+
+  test('lists all three a2ui projects under Agents & A2UI', async ({ page }) => {
+    const section = page.locator('section', { has: page.getByRole('heading', { name: 'Agents & A2UI' }) });
+    for (const name of ['a2ui-chakra', 'a2ui-surface-schema', 'a2ui-schema-form']) {
+      await expect(section.locator(`#${name}`)).toHaveCount(1);
+      await expect(section.locator(`#${name} img.logo`)).toBeVisible();
+    }
+  });
+});

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { artifactPage, centralVersion, parseCoordinate } from '../lib/maven';
+import { npmPage, npmVersion, parsePackageName } from '../lib/npm';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -13,10 +14,23 @@ const { name, pitch, language, links, featured, logo } = project.data;
 const linkList = [
   { label: 'Docs', href: links.docs },
   { label: 'GitHub', href: links.github },
-  { label: 'npm', href: links.npm },
 ].filter((link): link is { label: string; href: string } => link.href !== undefined);
-const coordinate = links.maven === undefined ? undefined : parseCoordinate(links.maven);
-const version = coordinate === undefined ? undefined : await centralVersion(coordinate);
+
+// The registries a project publishes to, each shown as a pill with its latest version.
+interface Registry {
+  readonly label: string;
+  readonly href: string;
+  readonly version: string | undefined;
+}
+const registries: Registry[] = [];
+if (links.maven !== undefined) {
+  const coordinate = parseCoordinate(links.maven);
+  registries.push({ label: 'Maven Central', href: artifactPage(coordinate), version: await centralVersion(coordinate) });
+}
+if (links.npm !== undefined) {
+  const pkg = parsePackageName(links.npm);
+  registries.push({ label: 'npm', href: npmPage(pkg), version: await npmVersion(pkg) });
+}
 ---
 
 <article class:list={['card', 'project', { featured }]} id={project.id}>
@@ -42,17 +56,19 @@ const version = coordinate === undefined ? undefined : await centralVersion(coor
   <p class="meta">
     <span class="language">{language}</span>
     {
-      coordinate && (
+      registries.map((registry) => (
         <a
-          class="central"
-          href={artifactPage(coordinate)}
+          class="registry"
+          href={registry.href}
           rel="noopener"
-          aria-label={version ? `${name} on Maven Central, version ${version}` : `${name} on Maven Central`}
+          aria-label={
+            registry.version ? `${name} on ${registry.label}, version ${registry.version}` : `${name} on ${registry.label}`
+          }
         >
-          <span class="central-name">Maven Central</span>
-          {version && <span class="central-version">{version}</span>}
+          <span class="registry-name">{registry.label}</span>
+          {registry.version && <span class="registry-version">{registry.version}</span>}
         </a>
-      )
+      ))
     }
     {
       linkList.map((link) => (
@@ -142,7 +158,7 @@ const version = coordinate === undefined ? undefined : await centralVersion(coor
     font-size: 0.8rem;
   }
 
-  .central {
+  .registry {
     display: inline-flex;
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--glow-2) 45%, transparent);
@@ -152,19 +168,19 @@ const version = coordinate === undefined ? undefined : await centralVersion(coor
     text-decoration: none;
   }
 
-  .central-name {
+  .registry-name {
     padding: 0.1rem 0.55rem;
   }
 
-  .central-version {
+  .registry-version {
     padding: 0.1rem 0.55rem;
     background: linear-gradient(135deg, var(--glow-1), var(--glow-3));
     color: #fff;
     font-variant-numeric: tabular-nums;
   }
 
-  .central:hover,
-  .central:focus-visible {
+  .registry:hover,
+  .registry:focus-visible {
     border-color: var(--glow-2);
   }
 </style>
