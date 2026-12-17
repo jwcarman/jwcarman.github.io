@@ -1,9 +1,10 @@
 ---
 name: specular
-pitch: "General-purpose reflection utilities for Java"
+pitch: "Java generics, resolved. Capture a type with TypeRef, then ask what its fields, methods, and supertypes really are."
 category: java
 language: Java
 links:
   github: https://github.com/jwcarman/specular
+  docs: https://jwcarman.org/specular/
   maven: org.jwcarman:specular
 ---
