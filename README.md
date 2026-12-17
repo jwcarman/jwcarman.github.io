@@ -31,6 +31,7 @@ sort: 1
 | `language` | yes | Shown as a tag. |
 | `links.github` | yes | |
 | `links.docs`, `links.npm` | no | A link is only shown when present. |
+| `logo` | no | The project's own logo, as a path next to the card (`./logos/<id>.svg`). It shows beside the name; a card without one shows the name alone. |
 | `links.maven` | no | The artifact as `group:artifact`. The card shows a Maven Central pill with its latest release, looked up when the site builds. |
 | `featured` | no | Featured projects come first in their category and get an accent border. |
 | `sort` | no | Lower numbers come first; projects without one sort by name after those with one. |
@@ -61,6 +62,10 @@ approval to publish. Short notes can be written straight in this repo.
 **Link previews.** Each post gets a 1200 by 630 card with its title, drawn at build time and served at
 `/og/<slug>.png` (`src/lib/og-image.ts`). A post with an `image` uses that image instead. Other pages use
 `public/og.png`.
+
+**Flagships.** Projects with `featured: true` lead the Open source page in their own Flagships
+section, and appear there only, not again in their category. They are also the home page's
+featured projects.
 
 **Maven Central versions.** Each build reads the latest release of every card's `links.maven`
 artifact from Maven Central's `maven-metadata.xml`. If Maven Central can't be reached, the build

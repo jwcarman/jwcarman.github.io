@@ -3,6 +3,7 @@ name: nessy
 pitch: "An AI agent harness framework for Java"
 category: agents
 language: Java
+logo: ./logos/nessy.png
 links:
   github: https://github.com/jwcarman/nessy
   docs: https://jwcarman.org/nessy/

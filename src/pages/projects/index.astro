@@ -2,12 +2,14 @@
 import { getCollection } from 'astro:content';
 import CategorySection from '../../components/CategorySection.astro';
 import Base from '../../layouts/Base.astro';
-import { groupProjects } from '../../lib/projects';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { featuredProjects, groupProjects } from '../../lib/projects';
 import { postsAbout, visiblePosts } from '../../lib/writing';
 
 const projects = await getCollection('projects');
 const posts = visiblePosts(await getCollection('writing'));
-const groups = groupProjects(projects);
+const flagships = featuredProjects(projects);
+const groups = groupProjects(projects.filter((project) => !project.data.featured));
 const postsByProject = new Map(projects.map((project) => [project.id, postsAbout(posts, project.id)]));
 ---
 
@@ -15,6 +17,24 @@ const postsByProject = new Map(projects.map((project) => [project.id, postsAbout
   <main class="page">
     <h1 class="page-title">Open source</h1>
     <p class="page-lede">Libraries and tools I build and maintain, for Spring Boot, Java and AI agents.</p>
+    {
+      flagships.length > 0 && (
+        <section class="flagships" aria-labelledby="flagships">
+          <h2 class="section-title" id="flagships">Flagships</h2>
+          <div class="cards">
+            {flagships.map((project) => (
+              <ProjectCard project={project} posts={postsByProject.get(project.id) ?? []} />
+            ))}
+          </div>
+        </section>
+      )
+    }
     {groups.map((group) => <CategorySection group={group} postsByProject={postsByProject} />)}
   </main>
 </Base>
+
+<style>
+  .flagships {
+    margin-bottom: 3rem;
+  }
+</style>

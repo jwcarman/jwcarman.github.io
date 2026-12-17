@@ -13,8 +13,29 @@ test('is titled Open source and marked current in the nav', async ({ page }) => 
   await expect(page.locator('nav a[aria-current="page"]')).toHaveText('Open source');
 });
 
-test('shows categories in order', async ({ page }) => {
-  await expect(page.locator('main h2')).toHaveText(['Spring Boot', 'Java libraries', 'Agents & A2UI', 'App foundations']);
+test('opens with the flagships, then the categories that still have projects', async ({ page }) => {
+  await expect(page.locator('main h2')).toHaveText(['Flagships', 'Spring Boot', 'Java libraries', 'Agents & A2UI']);
+});
+
+test('shows the flagships first, each only once', async ({ page }) => {
+  const flagships = page.locator('section', { has: page.getByRole('heading', { name: 'Flagships' }) });
+  await expect(flagships.locator('article h3')).toHaveText(['nessy', 'roux', 'who']);
+  for (const name of ['nessy', 'roux', 'who']) {
+    await expect(card(page, name)).toHaveCount(1);
+  }
+});
+
+test('shows a project logo beside its name, and none where a project has no logo', async ({ page }) => {
+  for (const name of ['nessy', 'who', 'roux', 'bulla', 'a2ui-chakra']) {
+    const logo = card(page, name).locator('img.logo');
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute('alt', '');
+  }
+  await expect(card(page, 'odyssey').locator('img.logo')).toHaveCount(0);
+});
+
+test('does not list library-skill', async ({ page }) => {
+  await expect(card(page, 'library-skill')).toHaveCount(0);
 });
 
 test('who card links to docs on jwcarman.org and to source', async ({ page }) => {
