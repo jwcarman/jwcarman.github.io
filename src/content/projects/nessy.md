@@ -1,6 +1,6 @@
 ---
 name: nessy
-pitch: "An AI agent harness framework for Java"
+pitch: "An agent harness framework for Java: run agent turns against Anthropic, OpenAI, Gemini, or Bedrock, with tools (MCP included), memory, approval policies, and Spring Boot wiring."
 category: agents
 language: Java
 logo: ./logos/nessy.png
