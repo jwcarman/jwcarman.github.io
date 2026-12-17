@@ -6,5 +6,8 @@ language: Java
 logo: ./logos/bulla.svg
 links:
   github: https://github.com/jwcarman/bulla
+  docs: https://jwcarman.org/bulla/
+  llms: https://jwcarman.org/bulla/llms.txt
   maven: org.jwcarman.bulla:bulla-spring-boot-starter
+featured: true
 ---

@@ -14,13 +14,13 @@ test('is titled Open source and marked current in the nav', async ({ page }) => 
 });
 
 test('opens with the flagships, then the categories that still have projects', async ({ page }) => {
-  await expect(page.locator('main h2')).toHaveText(['Flagships', 'Spring Boot', 'Java libraries', 'Agents & A2UI']);
+  await expect(page.locator('main h2')).toHaveText(['Flagships', 'Spring Boot', 'Java libraries', 'Agents & A2UI', 'App foundations']);
 });
 
 test('shows the flagships first, each only once', async ({ page }) => {
   const flagships = page.locator('section', { has: page.getByRole('heading', { name: 'Flagships' }) });
-  await expect(flagships.locator('article h3')).toHaveText(['nessy', 'roux', 'who']);
-  for (const name of ['nessy', 'roux', 'who']) {
+  await expect(flagships.locator('article h3')).toHaveText(['nessy', 'who', 'bulla']);
+  for (const name of ['nessy', 'who', 'bulla']) {
     await expect(card(page, name)).toHaveCount(1);
   }
 });
