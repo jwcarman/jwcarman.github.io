@@ -6,5 +6,7 @@ language: Java
 logo: ./logos/mimeo.svg
 links:
   github: https://github.com/jwcarman/mimeo
+  docs: https://jwcarman.org/mimeo/
+  llms: https://jwcarman.org/mimeo/llms.txt
   maven: org.jwcarman.mimeo:mimeo
 ---
