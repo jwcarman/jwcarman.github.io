@@ -295,6 +295,11 @@ img {
   gap: 1rem;
 }
 
+/* Flagships sit two to a row, so four of them make a square rather than a row and an orphan. */
+.flagship-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+}
+
 /* Footer */
 .site-footer {
   margin-top: 5rem;

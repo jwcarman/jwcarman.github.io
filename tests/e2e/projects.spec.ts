@@ -19,14 +19,14 @@ test('opens with the flagships, then the categories that still have projects', a
 
 test('shows the flagships first, each only once', async ({ page }) => {
   const flagships = page.locator('section', { has: page.getByRole('heading', { name: 'Flagships' }) });
-  await expect(flagships.locator('article h3')).toHaveText(['nessy', 'who', 'bulla']);
-  for (const name of ['nessy', 'who', 'bulla']) {
+  await expect(flagships.locator('article h3')).toHaveText(['nessy', 'who', 'bulla', 'clew']);
+  for (const name of ['nessy', 'who', 'bulla', 'clew']) {
     await expect(card(page, name)).toHaveCount(1);
   }
 });
 
 test('shows a project logo beside its name, and none where a project has no logo', async ({ page }) => {
-  for (const name of ['nessy', 'who', 'roux', 'bulla', 'a2ui-chakra', 'specular', 'methodical', 'migratory', 'mimeo']) {
+  for (const name of ['nessy', 'who', 'roux', 'bulla', 'a2ui-chakra', 'specular', 'methodical', 'migratory', 'mimeo', 'clew']) {
     const logo = card(page, name).locator('img.logo');
     await expect(logo).toBeVisible();
     await expect(logo).toHaveAttribute('alt', '');
@@ -129,4 +129,14 @@ test.describe('npm version', () => {
       await expect(section.locator(`#${name} img.logo`)).toBeVisible();
     }
   });
+});
+
+test('lays the flagships out two to a row on a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/projects/');
+  const flagships = page.locator('section', { has: page.getByRole('heading', { name: 'Flagships' }) });
+  const tops = await flagships.locator('article').evaluateAll((elements) => elements.map((element) => Math.round(element.getBoundingClientRect().top)));
+  expect(tops[0]).toBe(tops[1]);
+  expect(tops[2]).toBe(tops[3]);
+  expect(tops[2]).toBeGreaterThan(tops[0]);
 });

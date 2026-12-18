@@ -21,7 +21,7 @@ const postsByProject = new Map(projects.map((project) => [project.id, postsAbout
       flagships.length > 0 && (
         <section class="flagships" aria-labelledby="flagships">
           <h2 class="section-title" id="flagships">Flagships</h2>
-          <div class="cards">
+          <div class="cards flagship-cards">
             {flagships.map((project) => (
               <ProjectCard project={project} posts={postsByProject.get(project.id) ?? []} />
             ))}

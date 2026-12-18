@@ -43,8 +43,8 @@ test('shows the next three posts in one row below the lead', async ({ page }) =>
 
 test('shows exactly the featured projects', async ({ page }) => {
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Featured projects' }) });
-  await expect(section.locator('article h3')).toHaveText(['nessy', 'who', 'bulla']);
-  await expect(section.locator('article img.logo')).toHaveCount(3);
+  await expect(section.locator('article h3')).toHaveText(['nessy', 'who', 'bulla', 'clew']);
+  await expect(section.locator('article img.logo')).toHaveCount(4);
   await expect(section.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects/');
 });
 
@@ -192,4 +192,14 @@ test('serves robots.txt and llms.txt for crawlers and agents', async ({ request 
   expect(text).toContain('[Fixture note](https://jwcarman.org/writing/fixture-note/)');
   expect(text).toContain('[who](https://jwcarman.org/who/)');
   expect(text).toContain('Guide for agents: https://jwcarman.org/who/llms.txt');
+});
+
+test('lays the featured projects out two to a row on a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const section = page.locator('section', { has: page.getByRole('heading', { name: 'Featured projects' }) });
+  const tops = await section.locator('article').evaluateAll((elements) => elements.map((element) => Math.round(element.getBoundingClientRect().top)));
+  expect(tops[0]).toBe(tops[1]);
+  expect(tops[2]).toBe(tops[3]);
+  expect(tops[2]).toBeGreaterThan(tops[0]);
 });

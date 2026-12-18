@@ -43,7 +43,7 @@ const featured = featuredProjects(await getCollection('projects'));
         <h2 class="section-title" id="featured-projects">Featured projects</h2>
         <a href="/projects/">All projects</a>
       </div>
-      <div class="cards">
+      <div class="cards flagship-cards">
         {featured.map((project) => <ProjectCard project={project} posts={postsAbout(posts, project.id)} />)}
       </div>
     </section>
