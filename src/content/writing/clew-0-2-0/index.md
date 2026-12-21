@@ -18,6 +18,8 @@ A tool marked `AppVisibility.APP` is one only a view can call, so the model neve
 
 The everything example now has a labyrinth map. `show_map` and `describe_room` draw it, and a click lays Ariadne's thread through the maze with `unwind_thread`, a tool only the view can call.
 
+It's in the clew everything 0.2.0 images now. A client that shows no views, Claude Code among them, gets a text map instead. To see the labyrinth drawn, you need a host that shows MCP Apps views, and [Try clew](/clew/try-clew/#the-map-view) explains how to run one.
+
 ## Also in 0.2.0
 
 - **Streams:** a tool can return a `Stream` or an `Iterator`. clew drains it, advertises the schema a `List` would get, and always closes the stream, even when an element fails.
