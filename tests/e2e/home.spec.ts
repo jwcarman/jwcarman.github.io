@@ -43,8 +43,8 @@ test('shows the next three posts in one row below the lead', async ({ page }) =>
 
 test('shows exactly the featured projects', async ({ page }) => {
   const section = page.locator('section', { has: page.getByRole('heading', { name: 'Featured projects' }) });
-  await expect(section.locator('article h3')).toHaveText(['nessy', 'who', 'bulla', 'clew']);
-  await expect(section.locator('article img.logo')).toHaveCount(4);
+  await expect(section.locator('article h3')).toHaveText(['nessy', 'who', 'bulla', 'clew', 'pawl']);
+  await expect(section.locator('article img.logo')).toHaveCount(5);
   await expect(section.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects/');
 });
 

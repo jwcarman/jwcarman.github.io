@@ -19,14 +19,14 @@ test('opens with the flagships, then the categories that still have projects', a
 
 test('shows the flagships first, each only once', async ({ page }) => {
   const flagships = page.locator('section', { has: page.getByRole('heading', { name: 'Flagships' }) });
-  await expect(flagships.locator('article h3')).toHaveText(['nessy', 'who', 'bulla', 'clew']);
-  for (const name of ['nessy', 'who', 'bulla', 'clew']) {
+  await expect(flagships.locator('article h3')).toHaveText(['nessy', 'who', 'bulla', 'clew', 'pawl']);
+  for (const name of ['nessy', 'who', 'bulla', 'clew', 'pawl']) {
     await expect(card(page, name)).toHaveCount(1);
   }
 });
 
 test('shows a project logo beside its name, and none where a project has no logo', async ({ page }) => {
-  for (const name of ['nessy', 'who', 'roux', 'bulla', 'a2ui-chakra', 'specular', 'methodical', 'migratory', 'mimeo', 'clew']) {
+  for (const name of ['nessy', 'who', 'roux', 'bulla', 'a2ui-chakra', 'specular', 'methodical', 'migratory', 'mimeo', 'clew', 'pawl']) {
     const logo = card(page, name).locator('img.logo');
     await expect(logo).toBeVisible();
     await expect(logo).toHaveAttribute('alt', '');
