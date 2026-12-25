@@ -1,7 +1,7 @@
 ---
 title: "clew 0.7.0: events that come to you"
 description: "clew 0.7.0 pushes events to clients over HTTP and stdio, and 0.6.0 serves files as resources and enforces validation constraints it used to ignore."
-date: 2026-12-25T11:04:00Z
+date: 2026-12-25T11:09:00Z
 kind: note
 projects: [clew]
 ---
