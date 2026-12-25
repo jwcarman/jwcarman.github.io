@@ -1,7 +1,7 @@
 ---
 title: "Pawl is out: durable state machines in your own Postgres"
 description: "Pawl keeps an order, an approval, or an import moving through crashes, retries, and people who take a week to answer, with nothing else to run."
-date: 2026-12-25T10:57:00Z
+date: 2026-12-25T11:04:00Z
 kind: note
 projects: [pawl]
 ---
