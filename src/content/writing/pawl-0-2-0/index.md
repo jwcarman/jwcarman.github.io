@@ -1,7 +1,7 @@
 ---
 title: "Pawl 0.2.0: every command tells you what it did"
 description: "In Pawl 0.2.0, telling a state machine something gives you back its new state and what happened, and replies say why they weren't used."
-date: 2026-12-25T15:50:00Z
+date: 2026-12-25T19:41:00Z
 kind: note
 projects: [pawl]
 ---
