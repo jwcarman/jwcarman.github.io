@@ -9,4 +9,5 @@ links:
   docs: https://jwcarman.org/pawl/
   llms: https://jwcarman.org/pawl/llms.txt
   maven: org.jwcarman.pawl:pawl-core
+featured: true
 ---
