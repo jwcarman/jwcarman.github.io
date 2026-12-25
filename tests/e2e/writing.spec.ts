@@ -103,7 +103,7 @@ test('project cards list writing about them', async ({ page }) => {
   await page.goto('/projects/');
   const who = page.locator('#who');
   await expect(who.getByRole('link', { name: 'Fixture wide content' })).toHaveAttribute('href', '/writing/fixture-wide/');
-  await expect(page.locator('#codec .about')).toHaveCount(0);
+  await expect(page.locator('#accent .about')).toHaveCount(0);
 });
 
 test('publishes an RSS feed with full content, newest first', async ({ request }) => {
