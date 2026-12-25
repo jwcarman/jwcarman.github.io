@@ -1,7 +1,7 @@
 ---
 title: "codec 0.12.0: encrypt everything in one line"
 description: "codec 0.11.0 and 0.12.0 fix polymorphic values that couldn't be read back, update libraries with critical advisories, and add transforms to a whole factory."
-date: 2026-12-25T10:57:00Z
+date: 2026-12-25T11:01:00Z
 kind: note
 projects: [codec]
 ---
