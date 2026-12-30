@@ -1,6 +1,6 @@
 ---
 name: occlude
-pitch: "Opaque references to sensitive values with per-axis information-flow labels, for Java"
+pitch: "Keep sensitive values out of your logs, events, and prompts: pass around a reference instead, and turn it back into the value only through a check that names where it's going."
 category: java
 language: Java
 logo: ./logos/occlude.svg
