@@ -1,6 +1,6 @@
 ---
 name: substrate
-pitch: "Share a value, a stream, or a reply across every node of your Spring Boot application, on the infrastructure you already run: Redis, PostgreSQL, NATS, DynamoDB, and more."
+pitch: "Share a value, replay a stream, or get a reply from any node of your clustered Spring Boot application, on the infrastructure you already run: Redis, PostgreSQL, NATS, DynamoDB, and more."
 category: spring-boot
 language: Java
 logo: ./logos/substrate.svg
