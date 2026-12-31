@@ -9,4 +9,5 @@ links:
   docs: https://jwcarman.org/varve/
   llms: https://jwcarman.org/varve/llms.txt
   maven: org.jwcarman.varve:varve-core
+featured: true
 ---

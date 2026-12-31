@@ -1,7 +1,7 @@
 ---
 title: "Varve is out: one way to call an LLM from Java"
 description: "Varve calls OpenAI, Anthropic, Gemini, and Bedrock through one Java API, arranges your context for caching, and tells you honestly how the call went."
-date: 2026-12-31T13:51:00Z
+date: 2026-12-31T14:53:00Z
 kind: note
 projects: [varve]
 ---

@@ -19,8 +19,8 @@ test('opens with the flagships, then the categories that still have projects', a
 
 test('shows the flagships first, each only once', async ({ page }) => {
   const flagships = page.locator('section', { has: page.getByRole('heading', { name: 'Flagships' }) });
-  await expect(flagships.locator('article h3')).toHaveText(['nessy', 'who', 'bulla', 'clew', 'pawl']);
-  for (const name of ['nessy', 'who', 'bulla', 'clew', 'pawl']) {
+  await expect(flagships.locator('article h3')).toHaveText(['nessy', 'who', 'bulla', 'clew', 'pawl', 'varve']);
+  for (const name of ['nessy', 'who', 'bulla', 'clew', 'pawl', 'varve']) {
     await expect(card(page, name)).toHaveCount(1);
   }
 });
