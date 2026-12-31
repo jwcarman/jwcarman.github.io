@@ -26,7 +26,7 @@ test('shows the flagships first, each only once', async ({ page }) => {
 });
 
 test('shows a project logo beside its name, and none where a project has no logo', async ({ page }) => {
-  for (const name of ['nessy', 'who', 'roux', 'bulla', 'a2ui-chakra', 'specular', 'methodical', 'migratory', 'mimeo', 'clew', 'pawl', 'odyssey', 'varve']) {
+  for (const name of ['nessy', 'who', 'roux', 'bulla', 'a2ui-chakra', 'specular', 'methodical', 'migratory', 'mimeo', 'clew', 'pawl', 'odyssey', 'varve', 'bolt-spring-boot']) {
     const logo = card(page, name).locator('img.logo');
     await expect(logo).toBeVisible();
     await expect(logo).toHaveAttribute('alt', '');
@@ -51,9 +51,10 @@ test('cards only show links they have, and no link is empty', async ({ page }) =
     expect(href).not.toBe('');
     expect(href).not.toBe('#');
   }
-  const bolt = card(page, 'bolt-spring-boot');
-  await expect(bolt.getByRole('link', { name: /Docs$/ })).toHaveCount(0);
-  await expect(bolt.getByRole('link', { name: /GitHub$/ })).toHaveCount(1);
+  const roux = card(page, 'roux');
+  await expect(roux.getByRole('link', { name: /Maven Central|npm/ })).toHaveCount(0);
+  await expect(roux.getByRole('link', { name: /GitHub$/ })).toHaveCount(1);
+  await expect(card(page, 'bolt-spring-boot').getByRole('link', { name: /Maven Central/ })).toHaveCount(1);
 });
 
 test('card links name their project for screen readers', async ({ page }) => {
