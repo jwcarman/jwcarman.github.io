@@ -7,5 +7,5 @@ logo: ./logos/methodical.svg
 links:
   github: https://github.com/jwcarman/methodical
   docs: https://jwcarman.org/methodical/
-  maven: org.jwcarman.methodical:methodical-spring-boot-starter
+  maven: org.jwcarman.methodical:methodical-core
 ---
